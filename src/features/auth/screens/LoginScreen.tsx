@@ -67,8 +67,7 @@ const Login: React.FC = () => {
   }, []);
 
   const onFieldSubmit = async (values: FormValues): Promise<void> => {
-    const device_token = await Firebase.Notification.getToken();
-    if (device_token) {
+    const device_token = (await Firebase.Notification.getToken()) || '';
       mutate(
         {username: values.email, password: values.password, device_token},
         {
@@ -105,7 +104,6 @@ const Login: React.FC = () => {
           },
         },
       );
-    }
   };
 
   return (

@@ -362,6 +362,7 @@ export type TechnicianOnLocationRequestPayload = {
     location: string;
     geo_latitude: string;
     geo_longitude: string;
+    accuracy_meters?: number;
   };
 };
 

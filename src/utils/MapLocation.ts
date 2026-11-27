@@ -15,11 +15,11 @@ export const requestLocationPermission = async (): Promise<boolean> => {
 export const getCurrentLocation = (): Promise<ILocation | null> =>
   new Promise(resolve => {
     Geolocation.getCurrentPosition(
-      ({coords: {latitude, longitude}}) => resolve({latitude, longitude}),
+      ({coords: {latitude, longitude, accuracy}}) => resolve({latitude, longitude, accuracy}),
       () => resolve(null),
       {
         timeout: 30000,
-        maximumAge: 300000,
+        maximumAge: 0,
         enableHighAccuracy: true,
       },
     );
@@ -28,7 +28,7 @@ export const getCurrentLocation = (): Promise<ILocation | null> =>
 export const getLocation = async (): Promise<ILocation | null> => {
   const hasLocationPermission: boolean =
     Platform.OS === 'ios'
-      ? (await Geolocation.requestAuthorization('always')) === 'granted'
+      ? (await Geolocation.requestAuthorization('whenInUse')) === 'granted'
       : await requestLocationPermission();
 
   return hasLocationPermission ? await getCurrentLocation() : null;

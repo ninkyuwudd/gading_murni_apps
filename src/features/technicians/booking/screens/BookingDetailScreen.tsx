@@ -38,6 +38,9 @@ import {ActionSheetRef} from 'react-native-actions-sheet';
 import {useSelector} from 'react-redux';
 import {RootState} from '../../../../store/store';
 import {useAdminUserRoleDetail} from '../../../../api/hooks/useAdminUserServices';
+import {getLocation} from '../../../../utils/MapLocation';
+import ApiClient from '../../../../api/ApiClient';
+import Toast from 'react-native-simple-toast';
 
 const BookingDetail: React.FC = () => {
   const {t} = useTranslation();
@@ -54,6 +57,7 @@ const BookingDetail: React.FC = () => {
     useAdminUserRoleDetail(roleId!);
   const {data, refetch, isLoading} = useAdminServicesDetail(bookingId!);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [sendingLocation, setSendingLocation] = useState(false);
   const {data: dataAdminProfile} = useAdminProfileDetail();
 
   const ref = useRef<ScrollView>(null);
@@ -131,10 +135,37 @@ const BookingDetail: React.FC = () => {
       </View>
     );
 
+  const updateLocation = async () => {
+    setSendingLocation(true);
+    try {
+      const position = await getLocation();
+      if (typeof position?.latitude !== 'number' || typeof position?.longitude !== 'number') {
+        Toast.show('Lokasi belum tersedia. Aktifkan GPS dan izinkan akses lokasi.', Toast.LONG);
+        return;
+      }
+      await ApiClient.post(`/api/v1/admin/service/${bookingId}/geo-location`, {
+        location: 'Lokasi teknisi',
+        geo_latitude: position.latitude,
+        geo_longitude: position.longitude,
+        accuracy_meters: position.accuracy,
+      });
+      Toast.show('Lokasi berhasil diperbarui.', Toast.SHORT);
+    } catch (error) {
+      Toast.show('Lokasi gagal dikirim. Coba lagi.', Toast.LONG);
+    } finally {
+      setSendingLocation(false);
+    }
+  };
+
+  const canUpdateLocation = userType === 'TECH' &&
+    data?.data_body.service.user_technician_id === dataAdminProfile?.data_body?.user?.id &&
+    [ServiceStatus.OnGoing, ServiceStatus.OnGoingAlt, ServiceStatus.OnProcess, ServiceStatus.WaitingApproval]
+      .includes(bookingStatus as ServiceStatus);
+
   const technicianOnLocation = () =>
     ((bookingStatus === ServiceStatus.OnGoing && userType === 'TECH') ||
       (bookingStatus === ServiceStatus.OnGoingAlt &&
-        userType === 'HEAD_TECH')) && (
+        userType === 'TECH')) && (
       <View style={{padding: 20}}>
         <Button
           title={t('technicianOnLocationLabel')}
@@ -196,6 +227,11 @@ const BookingDetail: React.FC = () => {
           {updateBookingSchedule()}
           {assignTechnician()}
           {technicianOnLocation()}
+          {canUpdateLocation && (
+            <View style={{padding: 20}}>
+              <Button title="Perbarui Lokasi Saya" loading={sendingLocation} disabled={sendingLocation} onPress={updateLocation} />
+            </View>
+          )}
           {afterService()}
         </>
       )}

@@ -11,8 +11,6 @@ import {store, persistor} from './src/store/store';
 import {check, request, PERMISSIONS, RESULTS} from 'react-native-permissions';
 import {Alert, Platform} from 'react-native';
 import Firebase from './src/firebase';
-import firebase from '@react-native-firebase/app';
-import { firebaseConfig } from './src/config/firebase.config';
 
 const queryClient = new QueryClient({});
 
@@ -20,17 +18,9 @@ const App: React.FC = () => {
   useEffect(() => {
     const initializeApp = async () => {
       try {
-        // Ensure Firebase is initialized
-        if (!firebase.apps.length) {
-          await firebase.initializeApp(firebaseConfig);
-        }
-        
-        // Initialize Firebase services
+        // Firebase default app is configured by the native Android/iOS files.
         await Firebase.Notification.start();
         
-        // Then hide splash screen
-        SplashScreen.hide();
-
         const checkAndRequestPermissions = async () => {
           try {
             const cameraStatus = await check(
@@ -82,6 +72,8 @@ const App: React.FC = () => {
         await checkAndRequestPermissions();
       } catch (error) {
         console.error('App initialization error:', error);
+      } finally {
+        SplashScreen.hide();
       }
     };
 

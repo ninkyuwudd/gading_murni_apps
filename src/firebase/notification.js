@@ -4,6 +4,7 @@ import PushNotificationIOS from '@react-native-community/push-notification-ios';
 import PushNotification from 'react-native-push-notification';
 import {navigationRef} from '../navigations/navigationService';
 import {store, persistor} from '../store/store';
+import ApiClient from '../api/ApiClient';
 
 export default class Notification {
   static async start() {
@@ -24,7 +25,6 @@ export default class Notification {
 
       // (required) Called when a remote is received (except quit state) or opened, or local notification is opened
       onNotification: notification => {
-        console.log('NOTIFICATION1:', notification);
         const user = store.getState().user;
         const rootState = navigationRef.getRootState();
         if (notification.userInteraction) {
@@ -81,7 +81,9 @@ export default class Notification {
           }
         }
         // (required) Called when a remote is received or opened, or local notification is opened
-        notification.finish(PushNotificationIOS.FetchResult.NoData);
+        if (Platform.OS === 'ios' && typeof notification.finish === 'function') {
+          notification.finish(PushNotificationIOS.FetchResult.NoData);
+        }
       },
 
       // (optional) Called when Registered Action is pressed and invokeApp is false, if true onNotification will be called (Android)
@@ -111,8 +113,7 @@ export default class Notification {
 
     // if receives remote notification while foreground
     messaging().onMessage(async remoteMessage => {
-      console.log('A new FCM message arrived!', JSON.stringify(remoteMessage));
-      const {title, body} = remoteMessage.notification;
+      const {title = 'Notifikasi', body = ''} = remoteMessage.notification || {};
       PushNotification.localNotification({
         channelId: 'high-priority',
         title,
@@ -120,9 +121,14 @@ export default class Notification {
         userInfo: remoteMessage.data,
       });
     });
-    // if receives remote notification while background
-    messaging().setBackgroundMessageHandler(async remoteMessage => {
-      // console.log('Message handled in the background!', remoteMessage);
+    messaging().onTokenRefresh(async token => {
+      if (store.getState().user.token) {
+        try {
+          await ApiClient.post('/api/v1/auth/device-token', {device_token: token});
+        } catch (error) {
+          console.warn('Gagal memperbarui token notifikasi');
+        }
+      }
     });
   }
 

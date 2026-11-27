@@ -3,6 +3,7 @@ import {ApiResponse} from './apiResponse';
 export interface ILocation {
   latitude?: number;
   longitude?: number;
+  accuracy?: number;
 }
 
 export type ProvinceParams = {

@@ -5,7 +5,6 @@ import {
   getCurrentLocation,
   requestLocationPermission,
 } from '../utils/MapLocation';
-import {enableLatestRenderer} from 'react-native-maps';
 import {ILocation} from '../@types/location';
 
 const useLocation = (): [ILocation | null, boolean, () => void] => {
@@ -13,19 +12,21 @@ const useLocation = (): [ILocation | null, boolean, () => void] => {
   const [mapLoading, setMapLoading] = useState<boolean>(true);
 
   const fetchLocation = async () => {
-    const hasLocationPermission: boolean =
-      Platform.OS === 'ios'
-        ? (await Geolocation.requestAuthorization('always')) === 'granted'
-        : await requestLocationPermission();
-    if (hasLocationPermission) {
-      const [currentLocation, _] = await Promise.all([
-        getCurrentLocation(),
-        enableLatestRenderer(),
-      ]);
-
-      setLocation(currentLocation);
+    setMapLoading(true);
+    setLocation(null);
+    try {
+      const hasLocationPermission: boolean =
+        Platform.OS === 'ios'
+          ? (await Geolocation.requestAuthorization('whenInUse')) === 'granted'
+          : await requestLocationPermission();
+      if (hasLocationPermission) {
+        setLocation(await getCurrentLocation());
+      }
+    } catch (error) {
+      console.warn('Gagal mengambil lokasi', error);
+    } finally {
+      setMapLoading(false);
     }
-    setMapLoading(false);
   };
 
   useEffect(() => {

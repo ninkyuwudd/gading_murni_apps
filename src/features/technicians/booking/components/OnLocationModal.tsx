@@ -133,15 +133,20 @@ const OnLocationModal: React.FC<IOnLocationModalProps> = ({
   };
 
   const onFieldSubmit = (values: OnLocationFormValues) => {
+    if (mapLoading || typeof location?.latitude !== 'number' || typeof location?.longitude !== 'number') {
+      Toast.show('Lokasi belum tersedia. Aktifkan GPS dan ambil ulang lokasi.', Toast.LONG);
+      return;
+    }
     mutate(
       {
         id: data.data_body.service.id,
         data: {
           photos: values.photos.map(item => item.image_path),
           location_log: {
-            geo_latitude: String(location!.latitude),
-            geo_longitude: String(location!.longitude),
-            location: data.data_body.service.customer.address_detail,
+            geo_latitude: String(location.latitude),
+            geo_longitude: String(location.longitude),
+            accuracy_meters: location.accuracy,
+            location: data.data_body.service.customer.address_detail || 'Lokasi teknisi',
           },
         },
       },
@@ -257,6 +262,14 @@ const OnLocationModal: React.FC<IOnLocationModalProps> = ({
                         styles.infoText,
                         {color: theme.colors.primary},
                       ]}>{`${location.latitude}, ${location.longitude}`}</Text>
+                  )}
+                  {location?.accuracy != null && (
+                    <Text style={styles.infoText}>{`Akurasi sekitar ${Math.round(location.accuracy)} m`}</Text>
+                  )}
+                  {!mapLoading && !location && (
+                    <TouchableOpacity onPress={triggerLocationFetch}>
+                      <Text style={styles.infoText}>Lokasi belum tersedia. Ketuk untuk mencoba lagi.</Text>
+                    </TouchableOpacity>
                   )}
                 </View>
               </View>
