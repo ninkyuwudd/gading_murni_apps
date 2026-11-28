@@ -44,13 +44,7 @@ const onResponse = (response: AxiosResponse): AxiosResponse => {
 };
 
 const onResponseError = async (error: AxiosError): Promise<AxiosError> => {
-  console.error(
-    `[error: ${error.config?.url}] [${JSON.stringify(
-      error.response,
-      null,
-      2,
-    )}]`,
-  );
+
 
   const errorResponse = error.response?.data as
     | ApiResponse<unknown>

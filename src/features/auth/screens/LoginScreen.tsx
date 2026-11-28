@@ -77,16 +77,12 @@ const Login: React.FC = () => {
             dispatch(setUserType(loginData.data_body.user_type));
             if (loginData.data_body.user_type === UserType.CUSTOMER) {
               if (!loginData.data_body.otp_verified) {
-                navigationRef.reset({
+                navigation.reset({
                   index: 0,
-                  routes: [
-                    {
-                      name: 'Otp',
-                      params: {
-                        email: loginData.data_body.user.email,
-                      },
-                    },
-                  ],
+                  routes: [{
+                    name: 'VerificationMethod',
+                    params: {toResetPassword: true, data: loginData.data_body},
+                  }],
                 });
               } else {
                 navigationRef.reset({
