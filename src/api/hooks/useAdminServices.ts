@@ -1,4 +1,7 @@
 import {
+  customerDataDefaultValue,
+} from '../../features/technicians/booking/constants/ValidationSchema';
+import {
   UseMutationResult,
   UseQueryResult,
   useInfiniteQuery,
@@ -113,7 +116,9 @@ export const useAdminServicesDefaultValuesCustomerData = (
         companyName: response.data_body.service.customer.company_name,
         email: response.data_body.service.customer.email,
         phoneNumber: response.data_body.service.customer.mobile_number,
-        nearestBranch: response.data_body.service.customer.branches[0],
+        nearestBranch: response.data_body.service.customer.branches.length === 1
+          ? response.data_body.service.customer.branches[0]
+          : customerDataDefaultValue.nearestBranch,
         province: province.data_body.province,
         regency: regency.data_body.regency,
         district: district.data_body.district,
@@ -135,18 +140,19 @@ export const useAdminServicesDefaultValuesCustomerData = (
 export const useAcceptAdminServicesDetail = (): UseMutationResult<
   AdminServicesDetailResponse,
   Error,
-  {id: string; data: UpdateBookingRequestPayload; updateOnly?: boolean}
+  {id: string; data: UpdateBookingRequestPayload; branchId: string; updateOnly?: boolean}
 > =>
   useMutation({
     mutationFn: async (payload: {
       id: string;
       data: UpdateBookingRequestPayload;
+      branchId: string;
       updateOnly?: boolean;
     }) => {
       const {id, data, updateOnly = false} = payload;
       const response = await updateDetailAdminServices(id, data);
       if (!updateOnly) {
-        await acceptDetailAdminServices(payload.id);
+        await acceptDetailAdminServices(payload.id, payload.branchId);
       }
 
       return response;

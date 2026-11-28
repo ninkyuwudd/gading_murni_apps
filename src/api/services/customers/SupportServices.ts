@@ -9,7 +9,7 @@ export const uploadPhoto = async (
     formData.append('file', {
       uri: imageAsset.uri,
       type: imageAsset.type || 'image/jpeg',
-      name: imageAsset.name,
+      name: imageAsset.name || 'photo.jpg',
     });
     const response: UploadPhotoResponse = await ApiClient.post(
       '/api/v1/image/upload',

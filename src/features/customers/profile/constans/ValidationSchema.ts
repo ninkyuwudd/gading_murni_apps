@@ -155,11 +155,7 @@ export const locationValidationSchema = () =>
           field: i18n.t('CustomerModule.Location.Form.Fields.Village'),
         }),
       ),
-      postalCode: yup.string().required(
-        i18n.t('CustomerModule.Location.Form.Validation.Required', {
-          field: i18n.t('CustomerModule.Location.Form.Fields.Village'),
-        }),
-      ),
+      postalCode: yup.string().defined(),
     }),
     postalCode: yup
       .string()

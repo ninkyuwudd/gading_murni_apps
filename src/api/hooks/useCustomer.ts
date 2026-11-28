@@ -101,7 +101,7 @@ export const useGetLocation = () =>
           regency: regency.data_body.regency,
           district: district.data_body.district,
           village: village.data_body.village,
-          postalCode: village.data_body.village.postalCode,
+          postalCode: customerResponse.data_body.user.profile?.address_postal_code || village.data_body.village.postalCode,
         };
       }
       return response as LocationForm;

@@ -50,7 +50,9 @@ const FormUploadImage: React.FC<IProps> = ({name, label, disabled}) => {
   const handleAddPhoto = () => {
     const options: CameraOptions = {
       mediaType: 'photo',
-      quality: 1,
+      quality: 0.7,
+      maxWidth: 1600,
+      maxHeight: 1600,
       cameraType: 'back',
     };
 

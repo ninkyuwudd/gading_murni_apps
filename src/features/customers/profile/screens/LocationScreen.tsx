@@ -299,7 +299,7 @@ const Location: React.FC = () => {
                   placeholder={t(
                     'CustomerModule.Location.Form.Fields.PostalCodePlaceHolder',
                   )}
-                  editable={false}
+                  editable={Boolean(values.village.code) && !values.village.postalCode}
                 />
                 <FormInput
                   name="fullAddress"

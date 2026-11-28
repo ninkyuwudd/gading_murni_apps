@@ -59,10 +59,12 @@ export const updateDetailAdminServices = async (
 
 export const acceptDetailAdminServices = async (
   id: string,
+  branchId: string,
 ): Promise<AdminServicesDetailResponse> => {
   try {
     const response: AdminServicesDetailResponse = await ApiClient.put(
       `/api/v1/admin/service/${id}/accepted`,
+      {branch_id: branchId},
     );
 
     return response;

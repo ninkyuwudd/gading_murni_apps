@@ -112,6 +112,7 @@ const EditCustomerData: React.FC = () => {
       {
         id: bookingId,
         data: payload,
+        branchId: values.nearestBranch.id,
         updateOnly: disableEdit,
       },
       {
@@ -119,6 +120,7 @@ const EditCustomerData: React.FC = () => {
           Toast.show(t('toastAcceptBooking'), Toast.SHORT);
           navigation.goBack();
         },
+        onError: () => Toast.show('Gagal menyimpan atau menerima booking. Periksa cabang yang dipilih dan coba lagi.', Toast.LONG),
       },
     );
   };
@@ -195,7 +197,7 @@ const EditCustomerData: React.FC = () => {
                   />
                   <FormBranchesSelector
                     name="nearestBranch"
-                    label={`*${t('dataCompletenessFieldFields.nearestBranch')}`}
+                    label="*Cabang penanggung jawab service"
                     editable={
                       Boolean(values.regency.code.length) &&
                       !isLoading &&
