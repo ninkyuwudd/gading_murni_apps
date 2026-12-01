@@ -1,6 +1,6 @@
 /* eslint-disable react-native/no-inline-styles */
 /* eslint-disable react-hooks/exhaustive-deps */
-import React, {useEffect, useState, useCallback} from 'react';
+import React, {useEffect, useState, useCallback, useRef} from 'react';
 import {useRoute, useTheme, useFocusEffect} from '@react-navigation/native';
 import {
   StyleSheet,
@@ -9,7 +9,7 @@ import {
   ActivityIndicator,
   ScrollView,
 } from 'react-native';
-import {Formik} from 'formik';
+import {Formik, FormikProps} from 'formik';
 import MapView, {Marker, PROVIDER_GOOGLE} from 'react-native-maps';
 import i18n from '../../../../i18n/i18n.config';
 import {useTranslation} from 'react-i18next';
@@ -59,6 +59,7 @@ const Location: React.FC = () => {
   const {mutate, status} = useUpdateLocation();
   const isLoading = status === 'pending';
 
+  const formRef = useRef<FormikProps<LocationForm>>(null);
   const [initialValues, setInitialValues] =
     useState<LocationForm>(locationInitialForm);
 
@@ -79,15 +80,17 @@ const Location: React.FC = () => {
 
   useEffect(() => {
     if (location) {
-      setInitialValues({
-        ...initialValues,
-        longlat: location,
-      });
+      if (formRef.current?.dirty) {
+        formRef.current.setFieldValue('longlat', location, false);
+      } else {
+        setInitialValues(current => ({...current, longlat: location}));
+      }
     }
   }, [location]);
 
   useFocusEffect(
     useCallback(() => {
+      if (formRef.current?.dirty) return;
       setInitialValues(locationInitialForm);
       if (data) {
         setInitialValues({
@@ -139,6 +142,7 @@ const Location: React.FC = () => {
   return (
     <View style={styles.container}>
       <Formik
+        innerRef={formRef}
         initialValues={initialValues}
         validationSchema={formValidationSchema}
         enableReinitialize={true}

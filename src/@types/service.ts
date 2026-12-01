@@ -1,4 +1,5 @@
 import {ApiResponse} from './apiResponse';
+import type {BranchSelection} from './location';
 import {MasterMachine} from './masterMachine';
 
 export type ServiceDetail = {
@@ -271,22 +272,13 @@ type Village = {
   postalCode: string;
 };
 
-type Branch = {
-  id: string;
-  name: string;
-  description: string;
-  is_active: number;
-  created_at: string;
-  updated_at: string;
-};
-
 export type CustomerDataFormValues = {
   bookingNumber: string;
   fullName: string;
   companyName?: string;
   email: string;
   phoneNumber: string;
-  nearestBranch: Branch;
+  nearestBranch: BranchSelection;
   province: Province;
   regency: Regency;
   district: District;

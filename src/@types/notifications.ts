@@ -26,12 +26,13 @@ export type Notification = {
   user_id: string;
   from_user_id: string;
   type: string;
-  is_read: number;
+  is_read: number | boolean;
   title: string;
   body: string;
   data: {
     id: string;
-  };
+    booking_code?: string;
+  } | null;
   created_at: string;
   updated_at: string;
 };

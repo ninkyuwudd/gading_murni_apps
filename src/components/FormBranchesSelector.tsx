@@ -9,7 +9,7 @@ import {Theme} from '../@types/theme';
 import ActionSheet, {ActionSheetRef} from 'react-native-actions-sheet';
 import {useTranslation} from 'react-i18next';
 import {useBranches} from '../api/hooks/useCustomer';
-import {Branch} from '../@types/location';
+import type {BranchSelection} from '../@types/location';
 
 type IProps = {
   name: string;
@@ -27,11 +27,11 @@ const FormBranchesSelector: React.FC<IProps> = ({
   const {data, isLoading} = useBranches({city_id: cityId});
   const theme = useTheme() as Theme;
   const styles = createStyles(theme);
-  const [field, meta, helpers] = useField<Branch>(name);
+  const [field, meta, helpers] = useField<BranchSelection>(name);
   const {value} = field;
   const actionSheetRef = useRef<ActionSheetRef>(null);
   const {t} = useTranslation();
-  const error = meta.error as unknown as Branch;
+  const selectedLabel = value?.name || value?.id;
 
   return (
     <View style={styles.container}>
@@ -55,12 +55,12 @@ const FormBranchesSelector: React.FC<IProps> = ({
           style={[
             styles.input,
             {
-              color: String(value.name).length
+              color: selectedLabel
                 ? theme.colors.text
                 : theme.colors.placeHolder,
             },
           ]}>
-          {String(value.name).length ? String(value.name) : t('Actions.Select')}
+          {selectedLabel || t('Actions.Select')}
         </Text>
         <SvgXml
           xml={ICONS.icnArrowDown(theme.colors.text)}
@@ -69,7 +69,7 @@ const FormBranchesSelector: React.FC<IProps> = ({
           style={styles.icon}
         />
       </TouchableOpacity>
-      {error && <Text style={styles.errorText}>{error.id}</Text>}
+      {meta.error && <Text style={styles.errorText}>{meta.error}</Text>}
       <ActionSheet ref={actionSheetRef} containerStyle={styles.actionContainer}>
         <View style={styles.devider} />
         <Text style={styles.title}>
@@ -77,22 +77,14 @@ const FormBranchesSelector: React.FC<IProps> = ({
         </Text>
         <FlatList
           data={data?.data_body.branches || []}
-          keyExtractor={(item, index) => index.toString()}
+          keyExtractor={item => item.id}
           contentContainerStyle={{paddingBottom: 100}}
           showsVerticalScrollIndicator={false}
           renderItem={({item}) => (
             <TouchableOpacity
               activeOpacity={0.8}
               onPress={() => {
-                const selectedBranch = {
-                  id: item.id,
-                  name: item.name,
-                  description: item.description,
-                  is_active: item.is_active,
-                  created_at: item.created_at,
-                  updated_at: item.updated_at,
-                };
-                helpers.setValue(selectedBranch, false);
+                helpers.setValue({id: item.id, name: item.name}, true);
                 actionSheetRef.current?.hide();
               }}
               style={styles.itemSelect}>

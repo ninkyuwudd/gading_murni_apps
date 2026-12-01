@@ -1,4 +1,5 @@
 import * as yup from 'yup';
+import {branchSelectionSchema} from '../../../../../utils/branchSelectionSchema';
 import i18n from '../../../../../i18n/i18n.config';
 import {LocationForm} from '../../../../../@types/location';
 
@@ -71,14 +72,7 @@ export const locationInitialForm: LocationForm = {
   village: {code: '', district: '', village: '', postalCode: ''},
   postalCode: '',
   fullAddress: '',
-  nearestBranch: {
-    id: '',
-    created_at: '',
-    description: '',
-    is_active: 0,
-    name: '',
-    updated_at: '',
-  },
+  nearestBranch: {id: '', name: ''},
 };
 
 export const locationValidationSchema = () =>
@@ -176,36 +170,9 @@ export const locationValidationSchema = () =>
         field: i18n.t('CustomerModule.Location.Form.Fields.FullAddress'),
       }),
     ),
-    nearestBranch: yup.object({
-      id: yup.string().required(
-        i18n.t('CustomerModule.Location.Form.Validation.Required', {
-          field: i18n.t('CustomerModule.Location.Form.Fields.NearestBranch'),
-        }),
-      ),
-      name: yup.string().required(
-        i18n.t('CustomerModule.Location.Form.Validation.Required', {
-          field: i18n.t('CustomerModule.Location.Form.Fields.NearestBranch'),
-        }),
-      ),
-      description: yup.string().required(
-        i18n.t('CustomerModule.Location.Form.Validation.Required', {
-          field: i18n.t('CustomerModule.Location.Form.Fields.NearestBranch'),
-        }),
-      ),
-      is_active: yup.number().required(
-        i18n.t('CustomerModule.Location.Form.Validation.Required', {
-          field: i18n.t('CustomerModule.Location.Form.Fields.NearestBranch'),
-        }),
-      ),
-      created_at: yup.string().required(
-        i18n.t('CustomerModule.Location.Form.Validation.Required', {
-          field: i18n.t('CustomerModule.Location.Form.Fields.NearestBranch'),
-        }),
-      ),
-      updated_at: yup.string().required(
-        i18n.t('CustomerModule.Location.Form.Validation.Required', {
-          field: i18n.t('CustomerModule.Location.Form.Fields.NearestBranch'),
-        }),
-      ),
-    }),
+    nearestBranch: branchSelectionSchema(
+      i18n.t('CustomerModule.Location.Form.Validation.Required', {
+        field: i18n.t('CustomerModule.Location.Form.Fields.NearestBranch'),
+      }),
+    ),
   });

@@ -1,4 +1,5 @@
 import * as yup from 'yup';
+import {branchSelectionSchema} from '../../../../utils/branchSelectionSchema';
 import i18n from '../../../../i18n/i18n.config';
 import {
   AfterServiceFormValues,
@@ -36,38 +37,11 @@ export const customerDataValidationSchema = () =>
           field: i18n.t('registerFieldFields.phoneNumber'),
         }),
       ),
-    nearestBranch: yup.object({
-      id: yup.string().required(
-        i18n.t('dataCompletenessValidation.required', {
-          field: i18n.t('dataCompletenessFieldFields.nearestBranch'),
-        }),
-      ),
-      name: yup.string().required(
-        i18n.t('dataCompletenessValidation.required', {
-          field: i18n.t('dataCompletenessFieldFields.nearestBranch'),
-        }),
-      ),
-      description: yup.string().required(
-        i18n.t('dataCompletenessValidation.required', {
-          field: i18n.t('dataCompletenessFieldFields.nearestBranch'),
-        }),
-      ),
-      is_active: yup.number().required(
-        i18n.t('dataCompletenessValidation.required', {
-          field: i18n.t('dataCompletenessFieldFields.nearestBranch'),
-        }),
-      ),
-      created_at: yup.string().required(
-        i18n.t('dataCompletenessValidation.required', {
-          field: i18n.t('dataCompletenessFieldFields.nearestBranch'),
-        }),
-      ),
-      updated_at: yup.string().required(
-        i18n.t('dataCompletenessValidation.required', {
-          field: i18n.t('dataCompletenessFieldFields.nearestBranch'),
-        }),
-      ),
-    }),
+    nearestBranch: branchSelectionSchema(
+      i18n.t('dataCompletenessValidation.required', {
+        field: i18n.t('dataCompletenessFieldFields.nearestBranch'),
+      }),
+    ),
     province: yup.object({
       code: yup.string().required(
         i18n.t('dataCompletenessValidation.required', {
@@ -200,14 +174,7 @@ export const customerDataDefaultValue: CustomerDataFormValues = {
   companyName: '',
   email: '',
   phoneNumber: '',
-  nearestBranch: {
-    id: '',
-    name: '',
-    description: '',
-    is_active: 0,
-    created_at: '',
-    updated_at: '',
-  },
+  nearestBranch: {id: '', name: ''},
   province: {
     code: '',
     province: '',

@@ -15,7 +15,7 @@ const NotificationItem: React.FC<IProps> = ({data, onPress}) => {
   return (
     <TouchableOpacity
       activeOpacity={0.8}
-      onPress={() => data.is_read === 0 && onPress(data.id)}
+      onPress={() => onPress(data.id)}
       style={[styles.component, data.is_read === 1 && styles.isReadComponent]}>
       {data.is_read ? (
         <View style={styles.iconReadNotificationView}>

@@ -4,6 +4,7 @@
 import React, {useEffect, useLayoutEffect, useRef} from 'react';
 import {
   ActivityIndicator,
+  Alert,
   Animated,
   FlatList,
   Image,
@@ -12,10 +13,11 @@ import {
   Text,
   View,
 } from 'react-native';
-import {useNavigation, useTheme} from '@react-navigation/native';
+import {CommonActions, useNavigation, useTheme} from '@react-navigation/native';
 import {NotificationsNavigationProp} from '../../../@types/navigation';
 import {ICONS} from '../../../constants/theme';
 import {Theme} from '../../../@types/theme';
+import {Notification} from '../../../@types/notifications';
 import {t} from 'i18next';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {SvgXml} from 'react-native-svg';
@@ -96,6 +98,28 @@ const Notifications: React.FC = () => {
     );
   };
 
+  const openNotification = (item: Notification) => {
+    if (!item.is_read) {
+      updateStatusRead(item.id);
+    }
+
+    const bookingId = item.data?.id;
+    if (!bookingId) {
+      Alert.alert(t('tabBarNotificationLabel'), 'Booking untuk notifikasi ini tidak tersedia.');
+      return;
+    }
+
+    navigation.dispatch(
+      CommonActions.navigate({
+        name: 'BookingTab',
+        params: {
+          screen: 'BookingDetail',
+          params: {bookingId, bookingCode: item.data?.booking_code || ''},
+        },
+      }),
+    );
+  };
+
   const footerLoading = isFetchingNextPage ? <FooterIndicator /> : null;
 
   return (
@@ -127,7 +151,7 @@ const Notifications: React.FC = () => {
           renderItem={({item}) => (
             <NotificationItem
               data={item}
-              onPress={(id: string) => updateStatusRead(id)}
+              onPress={() => openNotification(item)}
             />
           )}
           refreshing={isLoading}

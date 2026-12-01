@@ -138,6 +138,8 @@ export type BranchesResponse = ApiResponse<{
   branches: Branch[];
 }>;
 
+export type BranchSelection = Pick<Branch, 'id' | 'name'>;
+
 export type LocationForm = {
   province: Province;
   regency: Regency;
@@ -145,6 +147,6 @@ export type LocationForm = {
   village: Village;
   postalCode: string;
   fullAddress: string;
-  nearestBranch: Branch;
+  nearestBranch: BranchSelection;
   longlat?: ILocation;
 };

@@ -74,7 +74,7 @@ export const useGetLocation = () =>
       response = {
         ...response,
         fullAddress: customerResponse.data_body.user.profile?.address_detail,
-        nearestBranch: customerResponse.data_body.user.branches!![0],
+        nearestBranch: customerResponse.data_body.user.branches?.[0] ?? {id: '', name: ''},
         longlat: {
           latitude: customerResponse.data_body.user.customer?.geo_latitude,
           longitude: customerResponse.data_body.user.customer?.geo_longitude,
