@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import {useTheme} from '@react-navigation/native';
-import React, {useEffect, useRef, useState} from 'react';
+import React, {useEffect, useMemo, useRef, useState} from 'react';
 import {
   StyleSheet,
   View,
@@ -8,11 +8,15 @@ import {
   FlatList,
   Animated,
   Image,
+  Linking,
+  Pressable,
+  ImageSourcePropType,
   NativeSyntheticEvent,
   NativeScrollEvent,
 } from 'react-native';
 import {Theme} from '../../../../@types/theme';
 import {IMAGES, SIZES} from '../../../../constants/theme';
+import {useActiveBanners} from '../../../../api/hooks/useBanners';
 interface IProps {
   containerStyle?: ViewStyle;
 }
@@ -30,8 +34,16 @@ const activeDotOffset = activeDotWidth - dotWidth - 10;
 
 type TBanners = {
   id: string;
-  image: string;
+  image: ImageSourcePropType;
+  link_url?: string | null;
 };
+
+// Shown when no banner is active on the server or it can't be reached.
+const DEFAULT_BANNERS: TBanners[] = [
+  {id: '89cf6bf8-87c8-4a82-9aa4-f7b188ea39bd', image: IMAGES.bannerOne},
+  {id: '88d3c1be-0f8c-4a5e-8622-1e583a5cb094', image: IMAGES.bannerTwo},
+  {id: 'd90ea830-b72b-419a-9736-3b6b1a820743', image: IMAGES.bannerThree},
+];
 
 const BannerCard: React.FC<IProps> = ({containerStyle}) => {
   const theme = useTheme() as Theme;
@@ -40,20 +52,23 @@ const BannerCard: React.FC<IProps> = ({containerStyle}) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const flatListRef = useRef<FlatList>(null);
 
-  const data: TBanners[] = [
-    {
-      id: '89cf6bf8-87c8-4a82-9aa4-f7b188ea39bd',
-      image: IMAGES.bannerOne,
-    },
-    {
-      id: '88d3c1be-0f8c-4a5e-8622-1e583a5cb094',
-      image: IMAGES.bannerTwo,
-    },
-    {
-      id: 'd90ea830-b72b-419a-9736-3b6b1a820743',
-      image: IMAGES.bannerThree,
-    },
-  ];
+  const {data: remoteBanners} = useActiveBanners();
+  const data: TBanners[] = useMemo(() => {
+    const fromServer = (remoteBanners ?? [])
+      .filter(item => !!item.image_url)
+      .map(item => ({
+        id: item.id,
+        image: {uri: item.image_url as string},
+        link_url: item.link_url,
+      }));
+    return fromServer.length ? fromServer : DEFAULT_BANNERS;
+  }, [remoteBanners]);
+
+  // Banner list can change after loading from the server.
+  useEffect(() => {
+    setActiveIndex(0);
+    flatListRef.current?.scrollToOffset({offset: 0, animated: false});
+  }, [data]);
 
   const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
     const scrollPosition = event.nativeEvent.contentOffset.x;
@@ -102,16 +117,22 @@ const BannerCard: React.FC<IProps> = ({containerStyle}) => {
         renderItem={({item, index}) => {
           const marginLeft = index === 0 ? SPACING : 0;
           return (
-            <Image
-              source={item.image}
-              resizeMode="contain"
-              style={[
-                styles.banner,
-                {
-                  marginLeft,
-                },
-              ]}
-            />
+            <Pressable
+              disabled={!item.link_url}
+              onPress={() =>
+                item.link_url && Linking.openURL(item.link_url).catch(() => {})
+              }>
+              <Image
+                source={item.image}
+                resizeMode="contain"
+                style={[
+                  styles.banner,
+                  {
+                    marginLeft,
+                  },
+                ]}
+              />
+            </Pressable>
           );
         }}
         onScroll={Animated.event(
