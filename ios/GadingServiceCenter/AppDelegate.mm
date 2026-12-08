@@ -1,5 +1,6 @@
 #import "AppDelegate.h"
 #import "RNSplashScreen.h"
+#import <Firebase.h>
 #import <GoogleMaps/GoogleMaps.h>
 
 #import <React/RCTBundleURLProvider.h>
@@ -8,6 +9,10 @@
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
+
+  if ([FIRApp defaultApp] == nil) {
+    [FIRApp configure];
+  }
 
   [GMSServices provideAPIKey:@"AIzaSyBcuhA_gRjA2clbn9VN5lYmCFWDb6BW0xQ"];
 
