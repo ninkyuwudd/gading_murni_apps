@@ -72,5 +72,14 @@ target 'GadingServiceCenter' do
       config[:reactNativePath],
       :mac_catalyst_enabled => false
     )
+
+    # Newer Xcode no longer supports iOS < 12; raise old pod targets to the app's minimum.
+    installer.pods_project.targets.each do |target|
+      target.build_configurations.each do |build_config|
+        if build_config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'].to_f < 13.4
+          build_config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '13.4'
+        end
+      end
+    end
   end
 end

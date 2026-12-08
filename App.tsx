@@ -20,6 +20,16 @@ const App: React.FC = () => {
       try {
         // Firebase default app is configured by the native Android/iOS files.
         await Firebase.Notification.start();
+      } catch (error) {
+        console.error('App initialization error:', error);
+      }
+
+      // Hide the splash before asking for permissions: on recent iOS versions the
+      // system permission dialogs cannot appear while the splash screen is still
+      // holding app launch, so the app would wait forever on the splash.
+      SplashScreen.hide();
+
+      try {
         
         const checkAndRequestPermissions = async () => {
           try {
@@ -71,9 +81,7 @@ const App: React.FC = () => {
 
         await checkAndRequestPermissions();
       } catch (error) {
-        console.error('App initialization error:', error);
-      } finally {
-        SplashScreen.hide();
+        console.error('Permission request error:', error);
       }
     };
 

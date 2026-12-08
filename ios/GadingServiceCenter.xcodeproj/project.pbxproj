@@ -7,7 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		A3D19D0484F94B1CABB02143 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = A3D19D0484F94B1CABB02142 /* GoogleService-Info.plist */; };
 		00E356F31AD99517003FC87E /* GadingServiceCenterTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 00E356F21AD99517003FC87E /* GadingServiceCenterTests.m */; };
 		077B3203F9D94C779E7DFBBD /* Figtree-SemiBoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5BE298CA93B6434CB6913946 /* Figtree-SemiBoldItalic.ttf */; };
 		0C80B921A6F3F58F76C31292 /* libPods-GadingServiceCenter.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 5DCACB8F33CDC322A6C60F78 /* libPods-GadingServiceCenter.a */; };
@@ -23,6 +22,7 @@
 		7699B88040F8A987B510C191 /* libPods-GadingServiceCenter-GadingServiceCenterTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 19F6CBCC0A4E27FBF8BF4A61 /* libPods-GadingServiceCenter-GadingServiceCenterTests.a */; };
 		7BCE06B2DFC24C17AAEC3429 /* Figtree-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 460F13649E8A44999873FD7F /* Figtree-Italic.ttf */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		A3D19D0484F94B1CABB02143 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = A3D19D0484F94B1CABB02142 /* GoogleService-Info.plist */; };
 		AC5A64657D3B4AC685630F67 /* Figtree-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B4F91B3B215B447CBAB0E3A5 /* Figtree-Black.ttf */; };
 		BF83C84E0602464988AA036A /* Figtree-LightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3CE96B69F14E419B9C3173EA /* Figtree-LightItalic.ttf */; };
 		C59F2F29EE2E45CB8CFB4CFC /* Figtree-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 7524D5660EA349F8A703F2D9 /* Figtree-ExtraBold.ttf */; };
@@ -42,7 +42,6 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		A3D19D0484F94B1CABB02142 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "GadingServiceCenter/GoogleService-Info.plist"; sourceTree = "<group>"; };
 		00E356EE1AD99517003FC87E /* GadingServiceCenterTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GadingServiceCenterTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		00E356F11AD99517003FC87E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		00E356F21AD99517003FC87E /* GadingServiceCenterTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = GadingServiceCenterTests.m; sourceTree = "<group>"; };
@@ -69,6 +68,7 @@
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = GadingServiceCenter/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		89C6BE57DB24E9ADA2F236DE /* Pods-GadingServiceCenter-GadingServiceCenterTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-GadingServiceCenter-GadingServiceCenterTests.release.xcconfig"; path = "Target Support Files/Pods-GadingServiceCenter-GadingServiceCenterTests/Pods-GadingServiceCenter-GadingServiceCenterTests.release.xcconfig"; sourceTree = "<group>"; };
 		8F99895D37C94640B3AE3EF5 /* Figtree-Light.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Figtree-Light.ttf"; path = "../src/assets/fonts/Figtree-Light.ttf"; sourceTree = "<group>"; };
+		A3D19D0484F94B1CABB02142 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "GadingServiceCenter/GoogleService-Info.plist"; sourceTree = "<group>"; };
 		B4F91B3B215B447CBAB0E3A5 /* Figtree-Black.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Figtree-Black.ttf"; path = "../src/assets/fonts/Figtree-Black.ttf"; sourceTree = "<group>"; };
 		B765A2FE8D0A42D88E77A6A3 /* Figtree-BoldItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Figtree-BoldItalic.ttf"; path = "../src/assets/fonts/Figtree-BoldItalic.ttf"; sourceTree = "<group>"; };
 		B989258BEB7D4D6AA4029B44 /* Figtree-BlackItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Figtree-BlackItalic.ttf"; path = "../src/assets/fonts/Figtree-BlackItalic.ttf"; sourceTree = "<group>"; };
