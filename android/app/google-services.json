@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "406757309596",
-    "project_id": "gading-murni-476e7",
-    "storage_bucket": "gading-murni-476e7.appspot.com"
+    "project_number": "390136977853",
+    "project_id": "gadingproject",
+    "storage_bucket": "gadingproject.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:406757309596:android:2d29c268a7395116dcc159",
+        "mobilesdk_app_id": "1:390136977853:android:4ea91015fb21b076739ad4",
         "android_client_info": {
           "package_name": "com.gadingservicecenter"
         }
@@ -15,7 +15,26 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyAtD859jl86NhtOw3491QueRlF2fx1ArzI"
+          "current_key": "AIzaSyDgEJWj25lk2AzGBnIZdx_zi_au0tDhXJU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:390136977853:android:093d86c34f59709d739ad4",
+        "android_client_info": {
+          "package_name": "com.servicecentergading.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDgEJWj25lk2AzGBnIZdx_zi_au0tDhXJU"
         }
       ],
       "services": {

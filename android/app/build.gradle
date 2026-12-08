@@ -77,10 +77,10 @@ android {
 
     namespace "com.gadingservicecenter"
     defaultConfig {
-        applicationId "com.gadingservicecenter"
+        applicationId "com.servicecentergading.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 20014
+        versionCode 20015
         versionName "2.1.1"
     }
     signingConfigs {
