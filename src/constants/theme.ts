@@ -52,7 +52,7 @@ export const MyDarkTheme = {
     tabBarBackground: '#2C2C2C',
     tabBarIcon: '#ffffff7f',
     errorText: '#EF9A9A',
-    profileBackground: '#EFF7FF',
+    profileBackground: '#1E1E1E',
     issueBackgroundColor: '#2A2A2A',
     issueBorderColor: '#FF4F5B80',
     rating: '#FFD700',

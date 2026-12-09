@@ -546,6 +546,7 @@
         }
       },
 
+      "BranchSelector": {"NoCoverage": "No branch serves this area yet.", "LoadError": "Unable to load branches. Please try again."},
       "NotificationsModule": {
         "Empty": "No notification has appeared yet"
       }

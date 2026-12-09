@@ -7,6 +7,9 @@ import {
   Text,
   TouchableOpacity,
   Dimensions,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
 } from 'react-native';
 import {FONTS_FAMILIES, IMAGES, SIZES} from '../../../constants/theme';
 import {FormInput, Button} from '../../../components';
@@ -19,7 +22,6 @@ import {useTheme} from '@react-navigation/native';
 import {Theme} from '../../../@types/theme';
 import {useNavigation} from '@react-navigation/native';
 import {RegisterNavigationProp} from '../../../@types/navigation';
-import {ScrollView} from 'react-native-gesture-handler';
 import {useRegister} from '../../../api/hooks/useAuth';
 import {errorFormValidation} from '../../../utils/Validations';
 import {RegisterResponse} from '../../../@types/auth';
@@ -92,104 +94,110 @@ const Register: React.FC = () => {
   };
 
   return (
-    <ScrollView
-      showsVerticalScrollIndicator={false}
-      contentContainerStyle={[styles.container, {paddingTop: insets.top}]}>
-      <Image
-        source={IMAGES.logoGmAlt}
-        resizeMode="contain"
-        style={{
-          width: width / 1.4,
-          height: width / 2.2,
-        }}
-      />
-      <Text style={[styles.info, {color: theme.colors.text}]}>
-        {t('infoRegisterLabel')}
-      </Text>
-      <View style={styles.centerCard}>
-        <Formik
-          initialValues={initialValues}
-          validationSchema={formRegisterValidationSchema}
-          onSubmit={onFieldSubmit}>
-          {({handleSubmit, values}) => (
-            <View>
-              <FormInput
-                name="fullName"
-                editable={!isLoading}
-                label={`*${t('registerFieldFields.fullName')}`}
-                placeholder={t('registerFieldFields.fullNamePlaceHolder')}
-              />
-              <FormInput
-                name="companyName"
-                editable={!isLoading}
-                label={t('registerFieldFields.companyName')}
-                placeholder={t('registerFieldFields.companyNamePlaceHolder')}
-              />
-              <FormInput
-                name="email"
-                editable={!isLoading}
-                label={`*${t('registerFieldFields.email')}`}
-                placeholder={t('registerFieldFields.emailPlaceHolder')}
-              />
-              <FormInput
-                name="phoneNumber"
-                keyboardType="phone-pad"
-                editable={!isLoading}
-                label={`*${t('registerFieldFields.phoneNumber')}`}
-                placeholder={t('registerFieldFields.phoneNumberPlaceHolder')}
-              />
-              <FormInput
-                name="password"
-                editable={!isLoading}
-                label={`*${t('registerFieldFields.password')}`}
-                placeholder={t('registerFieldFields.passwordPlaceHolder')}
-                secureTextEntry={true}
-              />
-              <FormInput
-                name="confirmPassword"
-                editable={!isLoading}
-                label={`*${t('registerFieldFields.confirmPassword')}`}
-                placeholder={t(
-                  'registerFieldFields.confirmPasswordPlaceHolder',
-                )}
-                secureTextEntry={true}
-              />
-              <Button
-                title={t('btnRegisterLabel')}
-                disabled={isLoading}
-                loading={isLoading}
-                onPress={() => {
-                  handleSubmit();
-                  errorFormValidation(values, formRegisterValidationSchema);
-                }}
-                style={{marginTop: 10}}
-              />
-            </View>
-          )}
-        </Formik>
-      </View>
-      <View style={styles.footerCard}>
-        <Text style={[styles.loginBtnText, {color: theme.colors.text}]}>
-          {t('orLabel')}
+    <KeyboardAvoidingView
+      style={{flex: 1}}
+      behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <ScrollView
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={[styles.container, {paddingTop: insets.top}]}>
+        <Image
+          source={IMAGES.logoGmAlt}
+          resizeMode="contain"
+          style={{
+            width: width / 1.4,
+            height: width / 2.2,
+          }}
+        />
+        <Text style={[styles.info, {color: theme.colors.text}]}>
+          {t('infoRegisterLabel')}
         </Text>
-        <TouchableOpacity
-          activeOpacity={0.8}
-          disabled={isLoading}
-          onPress={() =>
-            navigation.reset({
-              index: 0,
-              routes: [{name: 'Login'}],
-            })
-          }>
-          <Text style={[styles.loginBtnText, {color: theme.colors.primary}]}>
-            {t('footerBtnLoginLabel')}
+        <View style={styles.centerCard}>
+          <Formik
+            initialValues={initialValues}
+            validationSchema={formRegisterValidationSchema}
+            onSubmit={onFieldSubmit}>
+            {({handleSubmit, values}) => (
+              <View>
+                <FormInput
+                  name="fullName"
+                  editable={!isLoading}
+                  label={`*${t('registerFieldFields.fullName')}`}
+                  placeholder={t('registerFieldFields.fullNamePlaceHolder')}
+                />
+                <FormInput
+                  name="companyName"
+                  editable={!isLoading}
+                  label={t('registerFieldFields.companyName')}
+                  placeholder={t('registerFieldFields.companyNamePlaceHolder')}
+                />
+                <FormInput
+                  name="email"
+                  editable={!isLoading}
+                  label={`*${t('registerFieldFields.email')}`}
+                  placeholder={t('registerFieldFields.emailPlaceHolder')}
+                />
+                <FormInput
+                  name="phoneNumber"
+                  keyboardType="phone-pad"
+                  editable={!isLoading}
+                  label={`*${t('registerFieldFields.phoneNumber')}`}
+                  placeholder={t('registerFieldFields.phoneNumberPlaceHolder')}
+                />
+                <FormInput
+                  name="password"
+                  editable={!isLoading}
+                  label={`*${t('registerFieldFields.password')}`}
+                  placeholder={t('registerFieldFields.passwordPlaceHolder')}
+                  secureTextEntry={true}
+                />
+                <FormInput
+                  name="confirmPassword"
+                  editable={!isLoading}
+                  label={`*${t('registerFieldFields.confirmPassword')}`}
+                  placeholder={t(
+                    'registerFieldFields.confirmPasswordPlaceHolder',
+                  )}
+                  secureTextEntry={true}
+                />
+                <Button
+                  title={t('btnRegisterLabel')}
+                  disabled={isLoading}
+                  loading={isLoading}
+                  onPress={() => {
+                    handleSubmit();
+                    errorFormValidation(values, formRegisterValidationSchema);
+                  }}
+                  style={{marginTop: 10}}
+                />
+              </View>
+            )}
+          </Formik>
+        </View>
+        <View style={styles.footerCard}>
+          <Text style={[styles.loginBtnText, {color: theme.colors.text}]}>
+            {t('orLabel')}
           </Text>
-        </TouchableOpacity>
-        <Text style={[styles.loginBtnText, {color: theme.colors.text}]}>
-          {t('footerLoginLabel')}
-        </Text>
-      </View>
-    </ScrollView>
+          <TouchableOpacity
+            activeOpacity={0.8}
+            disabled={isLoading}
+            onPress={() =>
+              navigation.reset({
+                index: 0,
+                routes: [{name: 'Login'}],
+              })
+            }>
+            <Text style={[styles.loginBtnText, {color: theme.colors.primary}]}>
+              {t('footerBtnLoginLabel')}
+            </Text>
+          </TouchableOpacity>
+          <Text style={[styles.loginBtnText, {color: theme.colors.text}]}>
+            {t('footerLoginLabel')}
+          </Text>
+        </View>
+      </ScrollView>
+    </KeyboardAvoidingView>
   );
 };
 

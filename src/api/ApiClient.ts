@@ -44,13 +44,18 @@ const onResponse = (response: AxiosResponse): AxiosResponse => {
 };
 
 const onResponseError = async (error: AxiosError): Promise<AxiosError> => {
-
-
   const errorResponse = error.response?.data as
     | ApiResponse<unknown>
     | undefined;
 
-  if (errorResponse && typeof errorResponse.data_header?.message === 'string') {
+  const silent = (
+    error.config as (AxiosRequestConfig & {silentError?: boolean}) | undefined
+  )?.silentError;
+  if (
+    !silent &&
+    errorResponse &&
+    typeof errorResponse.data_header?.message === 'string'
+  ) {
     Toast.show(errorResponse.data_header.message, Toast.SHORT);
   }
 

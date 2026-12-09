@@ -545,6 +545,7 @@
         }
       },
 
+      "BranchSelector": {"NoCoverage": "Belum ada cabang yang melayani wilayah ini.", "LoadError": "Gagal memuat cabang. Coba lagi."},
       "NotificationsModule": {
         "Empty": "Belum ada notifikasi yang muncul"
       }

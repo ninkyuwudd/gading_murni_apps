@@ -323,6 +323,7 @@ const Location: React.FC = () => {
                   )}`}
                   editable={Boolean(values.regency.code.length)}
                   cityId={values.regency.code}
+                  cityName={values.regency.regency}
                 />
                 <Button
                   title={t('Actions.Save')}

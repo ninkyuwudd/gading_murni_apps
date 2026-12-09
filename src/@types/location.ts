@@ -123,6 +123,7 @@ export type VillagesDetailResponse = ApiResponse<{
 export type BranchesParams = {
   city_id?: string;
   city?: string;
+  coverage_only?: boolean;
 };
 
 export interface Branch {

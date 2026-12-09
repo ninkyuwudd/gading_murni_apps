@@ -15,6 +15,7 @@ type IProps = {
   name: string;
   label: string;
   cityId: string;
+  cityName?: string;
   editable?: boolean;
 };
 
@@ -22,9 +23,14 @@ const FormBranchesSelector: React.FC<IProps> = ({
   name,
   label,
   cityId,
+  cityName,
   editable = true,
 }) => {
-  const {data, isLoading} = useBranches({city_id: cityId});
+  const {data, isLoading, isError} = useBranches({
+    city_id: cityId,
+    city: cityName,
+    coverage_only: true,
+  });
   const theme = useTheme() as Theme;
   const styles = createStyles(theme);
   const [field, meta, helpers] = useField<BranchSelection>(name);
@@ -39,6 +45,8 @@ const FormBranchesSelector: React.FC<IProps> = ({
       <TouchableOpacity
         activeOpacity={0.8}
         disabled={!editable}
+        accessibilityRole="button"
+        accessibilityLabel={label}
         onPress={() => actionSheetRef.current?.show()}
         style={[
           styles.inputContainer,
@@ -77,12 +85,23 @@ const FormBranchesSelector: React.FC<IProps> = ({
         </Text>
         <FlatList
           data={data?.data_body.branches || []}
+          ListEmptyComponent={
+            !isLoading ? (
+              <Text style={styles.emptyText}>
+                {isError
+                  ? t('BranchSelector.LoadError')
+                  : t('BranchSelector.NoCoverage')}
+              </Text>
+            ) : null
+          }
           keyExtractor={item => item.id}
           contentContainerStyle={{paddingBottom: 100}}
           showsVerticalScrollIndicator={false}
           renderItem={({item}) => (
             <TouchableOpacity
               activeOpacity={0.8}
+              accessibilityRole="button"
+              accessibilityLabel={item.name}
               onPress={() => {
                 helpers.setValue({id: item.id, name: item.name}, true);
                 actionSheetRef.current?.hide();
@@ -158,6 +177,11 @@ const createStyles = (theme: Theme) =>
       padding: 20,
       borderBottomWidth: 1,
       borderColor: theme.colors.border,
+    },
+    emptyText: {
+      color: theme.colors.text,
+      padding: 20,
+      fontSize: SIZES.font,
     },
     branchName: {
       fontSize: SIZES.font,

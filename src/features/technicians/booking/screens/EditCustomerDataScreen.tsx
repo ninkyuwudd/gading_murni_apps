@@ -205,6 +205,7 @@ const EditCustomerData: React.FC = () => {
                       !disableEdit
                     }
                     cityId={values.regency.code}
+                  cityName={values.regency.regency}
                   />
                   <View style={styles.formRowContainer}>
                     <View style={styles.formItemRowRightContainer}>

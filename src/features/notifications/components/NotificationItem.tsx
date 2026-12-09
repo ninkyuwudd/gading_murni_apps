@@ -1,6 +1,8 @@
 import React from 'react';
 import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import {SvgXml} from 'react-native-svg';
+import {useTheme} from '@react-navigation/native';
+import {Theme} from '../../../@types/theme';
 import {FONTS_FAMILIES, ICONS} from '../../../constants/theme';
 import {Notification} from '../../../@types/notifications';
 import Moment from 'moment';
@@ -11,12 +13,16 @@ interface IProps {
 }
 
 const NotificationItem: React.FC<IProps> = ({data, onPress}) => {
-  const styles = createStyles();
+  const theme = useTheme() as Theme;
+  const styles = createStyles(theme);
   return (
     <TouchableOpacity
       activeOpacity={0.8}
       onPress={() => onPress(data.id)}
-      style={[styles.component, data.is_read === 1 && styles.isReadComponent]}>
+      style={[
+        styles.component,
+        Boolean(data.is_read) && styles.isReadComponent,
+      ]}>
       {data.is_read ? (
         <View style={styles.iconReadNotificationView}>
           <SvgXml xml={ICONS.icnReadNotification} width={20} height={20} />
@@ -36,16 +42,16 @@ const NotificationItem: React.FC<IProps> = ({data, onPress}) => {
   );
 };
 
-const createStyles = () =>
+const createStyles = (theme: Theme) =>
   StyleSheet.create({
     component: {
       alignItems: 'center',
       borderBottomWidth: 1,
-      borderColor: '#D9D9D9',
+      borderColor: theme.colors.border,
       flexDirection: 'row',
       padding: 16,
     },
-    isReadComponent: {backgroundColor: '#F2F2F2'},
+    isReadComponent: {backgroundColor: theme.colors.card},
     iconUnreadNotificationView: {
       backgroundColor: '#2196F333',
       borderRadius: 6,
@@ -62,12 +68,12 @@ const createStyles = () =>
       flex: 1,
     },
     date: {
-      color: '#72849A',
+      color: theme.dark ? '#B7C8D7' : '#52667A',
       fontFamily: FONTS_FAMILIES.regular,
       fontSize: 12,
     },
     title: {
-      color: '#081A4A',
+      color: theme.colors.text,
       fontFamily: FONTS_FAMILIES.medium,
       fontSize: 16,
     },

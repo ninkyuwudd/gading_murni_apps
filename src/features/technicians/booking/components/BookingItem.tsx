@@ -124,8 +124,28 @@ const BookingItem: React.FC<BookingItemProps> = ({
           </Text>
           <Text style={styles.label}>{`${t('itemBoookingStatusLabel')}:`}</Text>
           {currentSegment && (
-            <Text style={[styles.status, {color: currentSegment.color}]}>
-              <SvgXml xml={currentSegment.icon} height={12} width={12} />{' '}
+            <Text
+              style={[
+                styles.status,
+                {
+                  color:
+                    theme.dark && currentSegment.color === '#31393F'
+                      ? theme.colors.text
+                      : currentSegment.color,
+                },
+              ]}>
+              <SvgXml
+                xml={
+                  theme.dark && currentSegment.color === '#31393F'
+                    ? currentSegment.icon.replace(
+                        /#31393F/gi,
+                        theme.colors.text,
+                      )
+                    : currentSegment.icon
+                }
+                height={12}
+                width={12}
+              />{' '}
               {currentSegment?.title}
             </Text>
           )}

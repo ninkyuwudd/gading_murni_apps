@@ -20,7 +20,6 @@ import {
   updateDataCompletionCustomer,
 } from '../services/customers/CustomerServices';
 import {
-  CustomerDataCompletionPayload,
   CustomerProfilePayload,
   CustomerResponse,
   LocationPayload,
@@ -43,6 +42,7 @@ import {
   VillagesParams,
   VillagesResponse,
 } from '../../@types/location';
+import {locationInitialForm} from '../../features/customers/profile/constans/ValidationSchema';
 
 export const useCustomer = (token?: boolean) =>
   useQuery({
@@ -51,8 +51,7 @@ export const useCustomer = (token?: boolean) =>
     enabled: token,
   });
 
-export const useCustomerDetail = (
-): UseQueryResult<CustomerResponse, Error> =>
+export const useCustomerDetail = (): UseQueryResult<CustomerResponse, Error> =>
   useQuery({
     queryKey: getQueryKey('customer-detail'),
     queryFn: () => getCustomer(),
@@ -73,36 +72,55 @@ export const useGetLocation = () =>
       const customerResponse: CustomerResponse = await getCustomer({});
       response = {
         ...response,
-        fullAddress: customerResponse.data_body.user.profile?.address_detail,
-        nearestBranch: customerResponse.data_body.user.branches?.[0] ?? {id: '', name: ''},
+        fullAddress:
+          customerResponse.data_body.user.profile?.address_detail ?? '',
+        nearestBranch: customerResponse.data_body.user.branches?.[0] ?? {
+          id: '',
+          name: '',
+        },
         longlat: {
           latitude: customerResponse.data_body.user.customer?.geo_latitude,
           longitude: customerResponse.data_body.user.customer?.geo_longitude,
         },
       };
-      if (customerResponse.data_body.user.profile) {
+      const profile = customerResponse.data_body.user.profile;
+      if (profile) {
+        const load = async (
+          value: unknown,
+          length: number,
+          request: (code: string) => Promise<any>,
+        ) => {
+          const code = String(value ?? '').replace(/\./g, '');
+          if (code.length !== length || /\D/.test(code)) {
+            return undefined;
+          }
+          try {
+            return await request(code);
+          } catch {
+            return undefined;
+          }
+        };
         const [province, regency, district, village] = await Promise.all([
-          getProvincesDetail(
-            String(customerResponse.data_body.user.profile.address_province_id),
-          ),
-          getRegenciesDetail(
-            String(customerResponse.data_body.user.profile.address_city_id),
-          ),
-          getDistrictsDetail(
-            String(customerResponse.data_body.user.profile.address_district_id),
-          ),
-          getVillagesDetail(
-            String(customerResponse.data_body.user.profile.address_village_id),
-          ),
+          load(profile.address_province_id, 2, getProvincesDetail),
+          load(profile.address_city_id, 4, getRegenciesDetail),
+          load(profile.address_district_id, 6, getDistrictsDetail),
+          load(profile.address_village_id, 10, getVillagesDetail),
         ]);
         response = {
           ...response,
-          province: province.data_body.province,
-          regency: regency.data_body.regency,
-          district: district.data_body.district,
-          village: village.data_body.village,
-          postalCode: customerResponse.data_body.user.profile?.address_postal_code || village.data_body.village.postalCode,
+          province:
+            province?.data_body.province ?? locationInitialForm.province,
+          regency: regency?.data_body.regency ?? locationInitialForm.regency,
+          district:
+            district?.data_body.district ?? locationInitialForm.district,
+          village: village?.data_body.village ?? locationInitialForm.village,
+          postalCode:
+            profile.address_postal_code ||
+            village?.data_body.village?.postalCode ||
+            '',
         };
+      } else {
+        response = {...locationInitialForm, ...response};
       }
       return response as LocationForm;
     },

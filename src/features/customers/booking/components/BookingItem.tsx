@@ -92,9 +92,25 @@ const BookingItem: React.FC<IProps> = ({data, segment, isDifferentStack}) => {
               style={[
                 styles.status,
                 styles.spaceInfo,
-                {color: currentSegment.color},
+                {
+                  color:
+                    theme.dark && currentSegment.color === '#31393F'
+                      ? theme.colors.text
+                      : currentSegment.color,
+                },
               ]}>
-              <SvgXml xml={currentSegment.icon} height={12} width={12} />{' '}
+              <SvgXml
+                xml={
+                  theme.dark && currentSegment.color === '#31393F'
+                    ? currentSegment.icon.replace(
+                        /#31393F/gi,
+                        theme.colors.text,
+                      )
+                    : currentSegment.icon
+                }
+                height={12}
+                width={12}
+              />{' '}
               {currentSegment?.title}
             </Text>
           )}

@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable react-native/no-inline-styles */
 import React, {useCallback} from 'react';
 import {TouchableOpacity, StyleSheet, BackHandler} from 'react-native';
@@ -7,6 +6,7 @@ import {
   ParamListBase,
   RouteProp,
   useRoute,
+  useNavigation,
   useFocusEffect,
   NavigationState,
 } from '@react-navigation/native';
@@ -24,8 +24,9 @@ type GlobalParams = {
 const BackButton: React.FC = () => {
   const route: RouteProp<ParamListBase> = useRoute();
   const theme = useTheme() as Theme;
+  const navigation = useNavigation();
 
-  const handleOnpress = () => {
+  const handleOnpress = useCallback(() => {
     const params = route.params as GlobalParams;
     if (params?.resetState) {
       const {resetState} = params;
@@ -33,31 +34,35 @@ const BackButton: React.FC = () => {
     } else if (params?.navigateScreen) {
       const {navigateScreen} = params;
       navigationRef.navigate(navigateScreen);
+    } else if (navigation.canGoBack()) {
+      navigation.goBack();
     } else if (navigationRef.canGoBack()) {
       navigationRef.goBack();
     } else {
-      BackHandler.exitApp();
+      return false;
     }
-  };
+    return true;
+  }, [navigation, route.params]);
 
   useFocusEffect(
     useCallback(() => {
       const onBackPress = () => {
-        handleOnpress();
-        return true;
+        return handleOnpress();
       };
 
-      BackHandler.addEventListener('hardwareBackPress', onBackPress);
-
-      return () => {
-        BackHandler.removeEventListener('hardwareBackPress', onBackPress);
-      };
-    }, []),
+      const subscription = BackHandler.addEventListener(
+        'hardwareBackPress',
+        onBackPress,
+      );
+      return () => subscription.remove();
+    }, [handleOnpress]),
   );
 
   return (
     <TouchableOpacity
       activeOpacity={0.8}
+      accessibilityRole="button"
+      accessibilityLabel="Back"
       onPress={handleOnpress}
       style={styles.button}>
       <SvgXml

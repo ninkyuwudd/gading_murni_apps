@@ -100,6 +100,7 @@ export const getProvincesDetail = async (
   try {
     const response: ProvincesDetailResponse = await ApiClient.get(
       `/api/v1/region/province/${code}`,
+      {silentError: true} as any,
     );
 
     return response;
@@ -131,6 +132,7 @@ export const getRegenciesDetail = async (
   try {
     const response: RegenciesDetailResponse = await ApiClient.get(
       `/api/v1/region/regency/${code}`,
+      {silentError: true} as any,
     );
 
     return response;
@@ -162,6 +164,7 @@ export const getDistrictsDetail = async (
   try {
     const response: DistrictsDetailResponse = await ApiClient.get(
       `/api/v1/region/district/${code}`,
+      {silentError: true} as any,
     );
 
     return response;
@@ -193,6 +196,7 @@ export const getVillagesDetail = async (
   try {
     const response: VillagesDetailResponse = await ApiClient.get(
       `/api/v1/region/village/${code}`,
+      {silentError: true} as any,
     );
 
     return response;
