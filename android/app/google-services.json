@@ -26,6 +26,25 @@
     },
     {
       "client_info": {
+        "mobilesdk_app_id": "1:390136977853:android:e414eebecfc75e06739ad4",
+        "android_client_info": {
+          "package_name": "com.gadingservicecenter.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDgEJWj25lk2AzGBnIZdx_zi_au0tDhXJU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:390136977853:android:093d86c34f59709d739ad4",
         "android_client_info": {
           "package_name": "com.servicecentergading.app"
