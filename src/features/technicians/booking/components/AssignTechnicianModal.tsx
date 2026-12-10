@@ -4,7 +4,8 @@ import {Text, View, TouchableOpacity, StyleSheet} from 'react-native';
 import {useTranslation} from 'react-i18next';
 import {FONTS_FAMILIES, SIZES} from '../../../../constants/theme';
 import {Theme} from '../../../../@types/theme';
-import {useTheme} from '@react-navigation/native';
+import {useNavigation, useTheme} from '@react-navigation/native';
+import {TechnicianBookingDetailNavigationProp} from '../../../../@types/navigation';
 import ActionSheet, {ActionSheetRef} from 'react-native-actions-sheet';
 import {Button, FormTechniciansSelector} from '../../../../components';
 import Toast from 'react-native-simple-toast';
@@ -34,6 +35,7 @@ const AssignTechnicianModal: React.FC<IAssignTechnicianModalProps> = ({
 }) => {
   const {t} = useTranslation();
   const theme = useTheme() as Theme;
+  const navigation = useNavigation<TechnicianBookingDetailNavigationProp>();
   const styles = createStyles(theme);
   const initialValues: TechnicianFormValues = technicianDefaultValue;
 
@@ -68,6 +70,8 @@ const AssignTechnicianModal: React.FC<IAssignTechnicianModalProps> = ({
           refetch();
           actionSheetRef.current?.hide();
           Toast.show(t('toastAssignTechnician'), Toast.SHORT);
+          // After saving, go straight back to the job list.
+          navigation.popToTop();
         },
       },
     );

@@ -65,15 +65,17 @@ const Notifications: React.FC = () => {
     });
   }, [navigation, data?.pages.length]);
 
+  // Always reload the list (and badge) when the Notifications tab is opened.
+  // Before, an empty list was never reloaded, so the badge could show new
+  // notifications while the list stayed empty.
   useEffect(() => {
     const unsubscribe = navigation.addListener('focus', () => {
-      if (data?.pages.length && !isLoading) {
-        refetch();
-      }
+      refetch();
+      refetchCount();
     });
 
     return unsubscribe;
-  }, [navigation, data?.pages.length, isLoading, refetch]);
+  }, [navigation, refetch, refetchCount]);
 
   const updateStatusReadAll = () => {
     mutate(

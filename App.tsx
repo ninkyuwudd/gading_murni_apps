@@ -4,17 +4,26 @@ import {ThemeProvider} from './src/constants/ThemeContext';
 import {SafeAreaView} from './src/components';
 import {SafeAreaProvider} from 'react-native-safe-area-context';
 import SplashScreen from 'react-native-splash-screen';
-import {QueryClient, QueryClientProvider} from '@tanstack/react-query';
+import {QueryClientProvider, focusManager} from '@tanstack/react-query';
 import {Provider} from 'react-redux';
 import {PersistGate} from 'redux-persist/integration/react';
 import {store, persistor} from './src/store/store';
 import {check, request, PERMISSIONS, RESULTS} from 'react-native-permissions';
-import {Alert, Platform} from 'react-native';
+import {Alert, AppState, AppStateStatus, Platform} from 'react-native';
 import Firebase from './src/firebase';
-
-const queryClient = new QueryClient({});
+import {queryClient} from './src/api/queryClient';
 
 const App: React.FC = () => {
+  // When the app comes back to the foreground, refetch the data on screen
+  // (notifications, bookings...) so users don't have to switch pages.
+  useEffect(() => {
+    const onChange = (status: AppStateStatus) => {
+      focusManager.setFocused(status === 'active');
+    };
+    const subscription = AppState.addEventListener('change', onChange);
+    return () => subscription.remove();
+  }, []);
+
   useEffect(() => {
     const initializeApp = async () => {
       try {

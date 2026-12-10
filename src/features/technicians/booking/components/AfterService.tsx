@@ -10,7 +10,8 @@ import {
   View,
 } from 'react-native';
 import {useTranslation} from 'react-i18next';
-import {useTheme} from '@react-navigation/native';
+import {useNavigation, useTheme} from '@react-navigation/native';
+import {TechnicianBookingDetailNavigationProp} from '../../../../@types/navigation';
 import {Theme} from '../../../../@types/theme';
 import {FONTS_FAMILIES, ICONS, SIZES} from '../../../../constants/theme';
 import {UploadPhotoResponse} from '../../../../@types/support';
@@ -42,6 +43,7 @@ import {
   recalculateServiceCost,
 } from '../../../../utils/Helpers';
 import {useAfterServiceAdminServices} from '../../../../api/hooks/useAdminServices';
+import {sendTechnicianLocation} from '../../../../utils/sendTechnicianLocation';
 
 interface IAfterServiceProps {
   data: AdminServicesDetailResponse;
@@ -51,6 +53,7 @@ interface IAfterServiceProps {
 const AfterService: React.FC<IAfterServiceProps> = ({data, refetch}) => {
   const {t} = useTranslation();
   const theme = useTheme() as Theme;
+  const navigation = useNavigation<TechnicianBookingDetailNavigationProp>();
   const styles = createStyles(theme);
   const actionSheetRef = useRef<ActionSheetRef>(null);
   const {mutate: mutateUploadPhoto, status: statusUpload} = useUploadPhoto();
@@ -85,6 +88,10 @@ const AfterService: React.FC<IAfterServiceProps> = ({data, refetch}) => {
   ) => {
     const options: CameraOptions = {
       mediaType: 'photo',
+      // Shrink before upload: max 1600 px, JPEG 30% (small upload instead of 3–10 MB).
+      quality: 0.3,
+      maxWidth: 1600,
+      maxHeight: 1600,
       videoQuality: 'high',
       durationLimit: 0,
       cameraType: 'back',
@@ -126,12 +133,16 @@ const AfterService: React.FC<IAfterServiceProps> = ({data, refetch}) => {
   };
 
   const onFieldSubmit = (values: AfterServiceFormValues) => {
+    // Location goes along with every save, in the background.
+    sendTechnicianLocation(data.data_body.service.id);
     mutate(
       {id: data.data_body.service.id, data: values},
       {
         onSuccess: () => {
           refetch();
           Toast.show(t('toastSuccessUpdate'), Toast.SHORT);
+          // After saving, go straight back to the job list.
+          navigation.popToTop();
         },
       },
     );

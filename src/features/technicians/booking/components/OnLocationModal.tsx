@@ -12,7 +12,8 @@ import {
 import {useTranslation} from 'react-i18next';
 import {FONTS_FAMILIES, ICONS, SIZES} from '../../../../constants/theme';
 import {Theme} from '../../../../@types/theme';
-import {useTheme} from '@react-navigation/native';
+import {useNavigation, useTheme} from '@react-navigation/native';
+import {TechnicianBookingDetailNavigationProp} from '../../../../@types/navigation';
 import ActionSheet, {ActionSheetRef} from 'react-native-actions-sheet';
 import {Button} from '../../../../components';
 import Toast from 'react-native-simple-toast';
@@ -51,6 +52,7 @@ const OnLocationModal: React.FC<IOnLocationModalProps> = ({
 }) => {
   const {t} = useTranslation();
   const theme = useTheme() as Theme;
+  const navigation = useNavigation<TechnicianBookingDetailNavigationProp>();
   const styles = createStyles(theme);
   const [currentTime, setCurrentTime] = useState<string>('');
   const [location, mapLoading, triggerLocationFetch] = useLocation();
@@ -98,6 +100,10 @@ const OnLocationModal: React.FC<IOnLocationModalProps> = ({
   ) => {
     const options: CameraOptions = {
       mediaType: 'photo',
+      // Shrink before upload: max 1600 px, JPEG 30% (small upload instead of 3–10 MB).
+      quality: 0.3,
+      maxWidth: 1600,
+      maxHeight: 1600,
       videoQuality: 'high',
       durationLimit: 0,
       cameraType: 'back',
@@ -155,6 +161,8 @@ const OnLocationModal: React.FC<IOnLocationModalProps> = ({
           refetch();
           actionSheetRef.current?.hide();
           Toast.show(t('toastSuccessUpdate'), Toast.SHORT);
+          // After saving, go straight back to the job list.
+          navigation.popToTop();
         },
       },
     );

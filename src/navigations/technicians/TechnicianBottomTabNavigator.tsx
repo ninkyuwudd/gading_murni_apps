@@ -1,7 +1,7 @@
 /* eslint-disable react-native/no-inline-styles */
 /* eslint-disable react/no-unstable-nested-components */
 import React, {useEffect, useRef} from 'react';
-import {Animated, Keyboard, Text, View} from 'react-native';
+import {Animated, AppState, Keyboard, Text, View} from 'react-native';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import {
   getFocusedRouteNameFromRoute,
@@ -21,6 +21,8 @@ import ProfileStackNavigator from './ProfileStackNavigator';
 import {DefaultStyleSheet} from '../../constants/DefaultStyleSheet';
 import {Notifications} from '../../features/notifications';
 import {useNotificationCount} from '../../api/hooks/useNotifications';
+import {useAdminProfileDetail} from '../../api/hooks/useAdminServices';
+import {sendIdleTechnicianLocation} from '../../utils/sendTechnicianLocation';
 
 const Tab = createBottomTabNavigator<TechnicianBottomTabNavigatorParamList>();
 
@@ -31,6 +33,23 @@ const TechnicianBottomTabNavigator = () => {
   const translateY = useRef(new Animated.Value(0)).current;
   const insets = useSafeAreaInsets();
   const {data, refetch} = useNotificationCount();
+  const {data: profileData} = useAdminProfileDetail();
+  const isTechnician = profileData?.data_body?.user?.type === 'TECH';
+
+  // Technician opens the app (or returns to it): send the position. The
+  // server keeps it only when the technician has no job at that moment.
+  useEffect(() => {
+    if (!isTechnician) {
+      return;
+    }
+    sendIdleTechnicianLocation();
+    const subscription = AppState.addEventListener('change', state => {
+      if (state === 'active') {
+        sendIdleTechnicianLocation();
+      }
+    });
+    return () => subscription.remove();
+  }, [isTechnician]);
 
   const baseTabBarHeight = 50;
   const bottomTabBarHeight = baseTabBarHeight + insets.bottom;

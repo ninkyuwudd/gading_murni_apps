@@ -1,9 +1,14 @@
 /* eslint-disable react-native/no-inline-styles */
-import React, {useEffect, useRef, useState} from 'react';
+import React, {useCallback, useEffect, useRef, useState} from 'react';
 import {Text, StyleSheet, View, ScrollView} from 'react-native';
 import {useTranslation} from 'react-i18next';
 import {Theme} from '../../../../@types/theme';
-import {useNavigation, useRoute, useTheme} from '@react-navigation/native';
+import {
+  useFocusEffect,
+  useNavigation,
+  useRoute,
+  useTheme,
+} from '@react-navigation/native';
 import {SubmitServiceScheduleScreenProps} from '../../../../@types/navigation';
 import {InfoCard as InfoCardMachine} from '../../machine/components';
 import {FONTS_FAMILIES, SIZES} from '../../../../constants/theme';
@@ -25,7 +30,9 @@ import {
 } from '../../../../components';
 import {errorFormValidation} from '../../../../utils/Validations';
 import {ActionSheetRef} from 'react-native-actions-sheet';
-import {ConfirmationModal} from '../components';
+import {ConfirmationModal, ProfileIncompleteModal} from '../components';
+import {useCustomerDetail} from '../../../../api/hooks/useCustomer';
+import {getMissingProfileStep} from '../../../../utils/customerProfile';
 import {useBookingRequest} from '../../../../api/hooks/useBooking';
 import {
   BookingRequestPayload,
@@ -44,6 +51,24 @@ const SubmitServiceSchedule: React.FC = () => {
   const {machineId} = route.params;
   const {mutate, status} = useBookingRequest();
   const isLoading = status === 'pending';
+  const profileSheetRef = useRef<ActionSheetRef>(null);
+  const {data: customerData, refetch: refetchCustomer} = useCustomerDetail();
+  const missingStep = getMissingProfileStep(customerData?.data_body?.user);
+
+  // Re-check the profile every time this screen is shown (e.g. coming back
+  // from Profile after filling it in).
+  useFocusEffect(
+    useCallback(() => {
+      refetchCustomer();
+    }, [refetchCustomer]),
+  );
+
+  // Pop-up as soon as we know the profile is incomplete.
+  useEffect(() => {
+    if (missingStep) {
+      profileSheetRef.current?.show();
+    }
+  }, [missingStep]);
 
   const [initialValues, setInitialValues] = useState<RequestScheduleForm>(
     requestScheduleInitialForm,
@@ -65,6 +90,10 @@ const SubmitServiceSchedule: React.FC = () => {
   }, []);
 
   const onFieldSubmit = (values: RequestScheduleForm) => {
+    if (missingStep) {
+      profileSheetRef.current?.show();
+      return;
+    }
     setInitialValues(values);
     actionSheetRef.current?.show();
   };
@@ -99,6 +128,14 @@ const SubmitServiceSchedule: React.FC = () => {
             },
           ],
         });
+      },
+      onError: async () => {
+        // The server refuses orders from incomplete profiles (422).
+        const fresh = await refetchCustomer();
+        if (getMissingProfileStep(fresh.data?.data_body?.user)) {
+          actionSheetRef.current?.hide();
+          profileSheetRef.current?.show();
+        }
       },
     });
   };
@@ -179,6 +216,10 @@ const SubmitServiceSchedule: React.FC = () => {
         actionSheetRef={actionSheetRef}
         onConfirm={() => handleConfirmation()}
         loading={isLoading}
+      />
+      <ProfileIncompleteModal
+        actionSheetRef={profileSheetRef}
+        missingStep={missingStep}
       />
     </ScrollView>
   );

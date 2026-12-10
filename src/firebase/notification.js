@@ -5,6 +5,7 @@ import PushNotification from 'react-native-push-notification';
 import {navigationRef} from '../navigations/navigationService';
 import {store, persistor} from '../store/store';
 import ApiClient from '../api/ApiClient';
+import {refreshAppData} from '../api/queryClient';
 
 export default class Notification {
   static async start() {
@@ -25,6 +26,8 @@ export default class Notification {
 
       // (required) Called when a remote is received (except quit state) or opened, or local notification is opened
       onNotification: notification => {
+        // Data changed on the server: refresh notifications, bookings, etc.
+        refreshAppData();
         const user = store.getState().user;
         const rootState = navigationRef.getRootState();
         if (notification.userInteraction) {
@@ -113,6 +116,8 @@ export default class Notification {
 
     // if receives remote notification while foreground
     messaging().onMessage(async remoteMessage => {
+      // Refresh the screen right away instead of waiting for a page change.
+      refreshAppData();
       const {title = 'Notifikasi', body = ''} = remoteMessage.notification || {};
       PushNotification.localNotification({
         channelId: 'high-priority',

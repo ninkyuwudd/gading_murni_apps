@@ -72,6 +72,10 @@ const Profile: React.FC = () => {
     const options: ImageLibraryOptions = {
       selectionLimit: 1,
       mediaType: 'photo',
+      // Shrink before upload: max 1600 px, JPEG 30% (small upload instead of 3–10 MB).
+      quality: 0.3,
+      maxWidth: 1600,
+      maxHeight: 1600,
     };
 
     launchImageLibrary(options, (response: ImagePickerResponse) => {

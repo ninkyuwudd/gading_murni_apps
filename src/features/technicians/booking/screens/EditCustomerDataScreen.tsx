@@ -118,7 +118,8 @@ const EditCustomerData: React.FC = () => {
       {
         onSuccess: () => {
           Toast.show(t('toastAcceptBooking'), Toast.SHORT);
-          navigation.goBack();
+          // Back to the job list (not the job detail).
+          navigation.popToTop();
         },
         onError: () => Toast.show('Gagal menyimpan atau menerima booking. Periksa cabang yang dipilih dan coba lagi.', Toast.LONG),
       },
