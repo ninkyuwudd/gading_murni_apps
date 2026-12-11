@@ -9,7 +9,7 @@ import {Provider} from 'react-redux';
 import {PersistGate} from 'redux-persist/integration/react';
 import {store, persistor} from './src/store/store';
 import {check, request, PERMISSIONS, RESULTS} from 'react-native-permissions';
-import {Alert, Platform} from 'react-native';
+import {Alert, AppState, Platform} from 'react-native';
 import Firebase from './src/firebase';
 
 const queryClient = new QueryClient({});
@@ -86,6 +86,31 @@ const App: React.FC = () => {
     };
 
     initializeApp();
+  }, []);
+
+  useEffect(() => {
+    let lastToken = store.getState().user.token;
+    if (lastToken) {
+      Firebase.Notification.syncToken();
+    }
+    const unsubscribe = store.subscribe(() => {
+      const token = store.getState().user.token;
+      if (token !== lastToken) {
+        lastToken = token;
+        if (token) {
+          Firebase.Notification.syncToken();
+        }
+      }
+    });
+    const appState = AppState.addEventListener('change', state => {
+      if (state === 'active' && store.getState().user.token) {
+        Firebase.Notification.syncToken();
+      }
+    });
+    return () => {
+      unsubscribe();
+      appState.remove();
+    };
   }, []);
 
   return (

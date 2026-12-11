@@ -91,7 +91,8 @@ export const useBookingDetail = (
   id: string,
 ): UseQueryResult<BookingDetailResponse, Error> =>
   useQuery({
-    queryKey: getQueryKey('booking-detail'),
+    queryKey: getQueryKey('booking-detail', {id}),
+    enabled: Boolean(id),
     queryFn: () => getBookingDetail(id),
   });
 

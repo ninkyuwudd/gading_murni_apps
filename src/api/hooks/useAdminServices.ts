@@ -83,7 +83,8 @@ export const useAdminServicesDetail = (
   id: string,
 ): UseQueryResult<AdminServicesDetailResponse, Error> =>
   useQuery({
-    queryKey: getQueryKey('admin-services-detail'),
+    queryKey: getQueryKey('admin-services-detail', {id}),
+    enabled: Boolean(id),
     queryFn: () => getDetailAdminServices(id),
   });
 

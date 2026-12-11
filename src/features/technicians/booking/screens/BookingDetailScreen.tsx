@@ -4,6 +4,7 @@ import React, {useCallback, useLayoutEffect, useRef, useState} from 'react';
 import {
   StyleSheet,
   View,
+  Text,
   ScrollView,
   ActivityIndicator,
   RefreshControl,
@@ -52,7 +53,7 @@ const BookingDetail: React.FC = () => {
   const navigation =
     useNavigation<TechnicianBookingDetailScreenProps['navigation']>();
   const route = useRoute<TechnicianBookingDetailScreenProps['route']>();
-  const {bookingId} = route.params;
+  const bookingId = route.params?.bookingId;
   const {data: roleDetailData, refetch: roleDetailRefetch} =
     useAdminUserRoleDetail(roleId!);
   const {data, refetch, isLoading} = useAdminServicesDetail(bookingId!);
@@ -79,8 +80,10 @@ const BookingDetail: React.FC = () => {
 
   useFocusEffect(
     useCallback(() => {
-      refetchService();
-    }, []),
+      if (bookingId) {
+        refetchService();
+      }
+    }, [bookingId]),
   );
 
   const refetchService = (): void => {
@@ -199,7 +202,7 @@ const BookingDetail: React.FC = () => {
       showsVerticalScrollIndicator={false}
       contentContainerStyle={[
         styles.screenContainer,
-        isLoading && styles.centerContent,
+        (isLoading || !data?.data_body?.service) && styles.centerContent,
       ]}
       refreshControl={
         <RefreshControl
@@ -210,6 +213,10 @@ const BookingDetail: React.FC = () => {
       }>
       {isLoading ? (
         <ActivityIndicator size="large" color={theme.colors.primary} />
+      ) : !data?.data_body?.service ? (
+        <Text style={{color: theme.colors.text, textAlign: 'center', padding: 20}}>
+          Detail booking tidak tersedia. Periksa koneksi atau akses Anda, lalu coba lagi.
+        </Text>
       ) : (
         <>
           {data?.data_body.service.status !== ServiceStatus.Rejected &&

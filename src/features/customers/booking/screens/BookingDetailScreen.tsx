@@ -2,6 +2,7 @@ import React, {useState, useRef} from 'react';
 import {
   StyleSheet,
   View,
+  Text,
   ScrollView,
   Animated,
   ActivityIndicator,
@@ -24,7 +25,7 @@ const BookingDetail: React.FC = () => {
   const theme = useTheme() as Theme;
   const styles = createStyles();
   const route = useRoute<BookingDetailScreenProps['route']>();
-  const {bookingId} = route.params;
+  const bookingId = route.params?.bookingId;
   const {data, refetch, isLoading} = useBookingDetail(bookingId!);
   const [selectedIndex, setSelectedIndex] = useState<number>(0);
   const fadeAnim = useRef(new Animated.Value(1)).current;
@@ -57,7 +58,7 @@ const BookingDetail: React.FC = () => {
       showsVerticalScrollIndicator={false}
       contentContainerStyle={[
         styles.screenContainer,
-        isLoading && styles.centerContent,
+        (isLoading || !data?.data_body?.service) && styles.centerContent,
       ]}
       refreshControl={
         <RefreshControl
@@ -68,6 +69,10 @@ const BookingDetail: React.FC = () => {
       }>
       {isLoading ? (
         <ActivityIndicator size="large" color={theme.colors.primary} />
+      ) : !data?.data_body?.service ? (
+        <Text style={{color: theme.colors.text, textAlign: 'center', padding: 20}}>
+          Detail booking tidak tersedia. Periksa koneksi atau akses Anda, lalu coba lagi.
+        </Text>
       ) : (
         <>
           <View style={styles.contentContainer}>
