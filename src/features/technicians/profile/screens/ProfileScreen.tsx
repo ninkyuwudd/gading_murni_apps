@@ -1,4 +1,5 @@
 /* eslint-disable react-native/no-inline-styles */
+import {stopHourlyLocation} from '../../../../utils/backgroundLocation';
 import {useNavigation, useTheme} from '@react-navigation/native';
 import {NativeStackNavigationProp} from '@react-navigation/native-stack';
 import React from 'react';
@@ -54,6 +55,7 @@ const Profile: React.FC = () => {
   const onPressHandle = (item: TActions) => {
     if (item.id === 'logout') {
       dispatch(setToken(null));
+      stopHourlyLocation();
       dispatch(setRoleId(null));
       const logoutNavigate =
         navigation as unknown as NativeStackNavigationProp<RootNavigatorParamList>;

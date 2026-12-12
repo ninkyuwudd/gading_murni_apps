@@ -34,9 +34,9 @@
 	<key>NSCameraUsageDescription</key>
 	<string>Gading service needs access to your Camera.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>Gading service needs access to your Location.</string>
+	<string>Untuk teknisi: lokasi dikirim kira-kira setiap jam saat Anda tidak sedang mengerjakan servis, agar kepala teknisi dapat membagi tugas ke teknisi terdekat.</string>
 	<key>NSLocationAlwaysUsageDescription</key>
-	<string>Gading service needs access to your Location.</string>
+	<string>Untuk teknisi: lokasi dikirim kira-kira setiap jam saat Anda tidak sedang mengerjakan servis, agar kepala teknisi dapat membagi tugas ke teknisi terdekat.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Gading service needs access to your Location.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
@@ -77,6 +77,14 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>fetch</string>
+	</array>
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+	<array>
+		<string>com.transistorsoft.fetch</string>
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>

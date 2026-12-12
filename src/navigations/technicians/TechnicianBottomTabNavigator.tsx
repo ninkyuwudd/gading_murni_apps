@@ -23,6 +23,10 @@ import {Notifications} from '../../features/notifications';
 import {useNotificationCount} from '../../api/hooks/useNotifications';
 import {useAdminProfileDetail} from '../../api/hooks/useAdminServices';
 import {sendIdleTechnicianLocation} from '../../utils/sendTechnicianLocation';
+import {
+  requestBackgroundLocationPermission,
+  startHourlyLocation,
+} from '../../utils/backgroundLocation';
 
 const Tab = createBottomTabNavigator<TechnicianBottomTabNavigatorParamList>();
 
@@ -42,7 +46,12 @@ const TechnicianBottomTabNavigator = () => {
     if (!isTechnician) {
       return;
     }
-    sendIdleTechnicianLocation();
+    // Hourly location while not on a job: explain + ask once (so the
+    // permission prompts don't overlap), then send now and start the timer.
+    requestBackgroundLocationPermission().finally(() => {
+      sendIdleTechnicianLocation();
+      startHourlyLocation();
+    });
     const subscription = AppState.addEventListener('change', state => {
       if (state === 'active') {
         sendIdleTechnicianLocation();
