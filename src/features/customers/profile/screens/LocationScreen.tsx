@@ -120,7 +120,8 @@ const Location: React.FC = () => {
       address_province_id: Number(values.province.code),
       address_village: values.village.village,
       address_village_id: Number(values.village.code),
-      branch_id: values.nearestBranch.id,
+      // Optional: left out when no branch was picked.
+      branch_id: values.nearestBranch?.id || undefined,
       geo_latitude: String(values.longlat?.latitude),
       geo_longitude: String(values.longlat?.longitude),
     };
@@ -318,9 +319,9 @@ const Location: React.FC = () => {
                 <View style={styles.divider} />
                 <FormBranchesSelector
                   name="nearestBranch"
-                  label={`*${t(
+                  label={`${t(
                     'CustomerModule.Location.Form.Fields.NearestBranch',
-                  )}`}
+                  )} (opsional)`}
                   editable={Boolean(values.regency.code.length)}
                   cityId={values.regency.code}
                   cityName={values.regency.regency}

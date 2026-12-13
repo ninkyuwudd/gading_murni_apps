@@ -52,7 +52,7 @@ import {
 
 export const useAdminServices = (
   params: AdminServicesParams,
-  config?: ConfigInfiniteQuery<AdminServicesResponse, ServiceDetail>,
+  config?: Partial<ConfigInfiniteQuery<AdminServicesResponse, ServiceDetail>>,
 ) =>
   useInfiniteQuery({
     ...config,

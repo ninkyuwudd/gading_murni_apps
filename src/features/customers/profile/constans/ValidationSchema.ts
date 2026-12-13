@@ -1,7 +1,7 @@
 import * as yup from 'yup';
 import {branchSelectionSchema} from '../../../../utils/branchSelectionSchema';
 import i18n from '../../../../i18n/i18n.config';
-import {LocationForm} from '../../../../@types/location';
+import {BranchSelection, LocationForm} from '../../../../@types/location';
 
 export const editProfileValidationSchema = () =>
   yup.object().shape({
@@ -167,9 +167,9 @@ export const locationValidationSchema = () =>
         field: i18n.t('CustomerModule.Location.Form.Fields.FullAddress'),
       }),
     ),
-    nearestBranch: branchSelectionSchema(
-      i18n.t('CustomerModule.Location.Form.Validation.Required', {
-        field: i18n.t('CustomerModule.Location.Form.Fields.NearestBranch'),
-      }),
-    ),
+    // Optional: the customer's city may have no branch to pick.
+    nearestBranch: yup
+      .mixed<BranchSelection>()
+      .default({id: '', name: ''})
+      .defined(),
   });

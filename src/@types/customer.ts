@@ -80,7 +80,7 @@ export type CustomerDataCompletionPayload = {
   address_city_id: number;
   address_district_id: number;
   address_village_id: number;
-  branch_id: string;
+  branch_id?: string;
   geo_latitude: string;
   geo_longitude: string;
 };
@@ -104,7 +104,7 @@ export type LocationPayload = {
   address_city_id: number;
   address_district_id: number;
   address_village_id: number;
-  branch_id: string;
+  branch_id?: string;
   geo_latitude: string;
   geo_longitude: string;
 };

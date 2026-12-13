@@ -74,5 +74,5 @@ export const useNotificationCount = (): UseQueryResult<
     queryKey: getQueryKey('notification-count'),
     queryFn: () => getNotificationCount(),
     // Fallback when a push notification doesn't arrive (runs only while the app is open).
-    refetchInterval: 60000,
+    refetchInterval: 30000,
   });

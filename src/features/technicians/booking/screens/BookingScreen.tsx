@@ -50,11 +50,16 @@ const Booking: React.FC = () => {
     isLoading,
     isFetchingNextPage,
     refetch,
-  } = useAdminServices({
-    size: config.limitPage,
-    booking_code: bookingCode,
-    status: searchStatus.length ? searchStatus : undefined,
-  });
+  } = useAdminServices(
+    {
+      size: config.limitPage,
+      booking_code: bookingCode,
+      status: searchStatus.length ? searchStatus : undefined,
+    },
+    // New assignments show up within 30 s even if the push notification
+    // doesn't arrive (runs only while the app is open).
+    {refetchInterval: 30000},
+  );
 
   useEffect(() => {
     const unsubscribe = navigation.addListener('focus', () => {
