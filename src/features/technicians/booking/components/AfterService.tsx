@@ -24,6 +24,7 @@ import {
   CameraOptions,
   ImagePickerResponse,
 } from 'react-native-image-picker';
+import {ensureCameraPermission} from '../../../../utils/permissions';
 import i18n from '../../../../i18n/i18n.config';
 import {
   AdminServicesDetailResponse,
@@ -82,7 +83,7 @@ const AfterService: React.FC<IAfterServiceProps> = ({data, refetch}) => {
     };
   }, []);
 
-  const handleAddPhoto = (
+  const handleAddPhoto = async (
     setFieldValue: FormikHelpers<AfterServiceFormValues>['setFieldValue'],
     values: AfterServiceFormValues,
   ) => {
@@ -97,6 +98,10 @@ const AfterService: React.FC<IAfterServiceProps> = ({data, refetch}) => {
       cameraType: 'back',
     };
 
+    // Ask for the camera permission first if it is not granted yet.
+    if (!(await ensureCameraPermission())) {
+      return;
+    }
     launchCamera(options, (response: ImagePickerResponse) => {
       if (response.didCancel) {
         console.info('User cancelled camera picker');

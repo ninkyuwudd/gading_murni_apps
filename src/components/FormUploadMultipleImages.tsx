@@ -22,6 +22,7 @@ import {
   ImagePickerResponse,
   launchCamera,
 } from 'react-native-image-picker';
+import {ensureCameraPermission} from '../utils/permissions';
 import {UploadPhotoResponse} from '../@types/support';
 import ImageViewer from 'react-native-image-zoom-viewer';
 import {Button} from '.';
@@ -53,7 +54,7 @@ const FormUploadMultipleImages: React.FC<IProps> = ({
     images: {url: string}[];
   } | null>(null);
 
-  const handleAddPhoto = () => {
+  const handleAddPhoto = async () => {
     const options: CameraOptions = {
       mediaType: 'photo',
       quality: 0.3,
@@ -62,6 +63,10 @@ const FormUploadMultipleImages: React.FC<IProps> = ({
       cameraType: 'back',
     };
 
+    // Ask for the camera permission first if it is not granted yet.
+    if (!(await ensureCameraPermission())) {
+      return;
+    }
     launchCamera(options, (response: ImagePickerResponse) => {
       if (response.didCancel) {
         console.info('User cancelled camera picker');

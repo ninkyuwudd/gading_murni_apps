@@ -8,8 +8,8 @@ import {QueryClientProvider, focusManager} from '@tanstack/react-query';
 import {Provider} from 'react-redux';
 import {PersistGate} from 'redux-persist/integration/react';
 import {store, persistor} from './src/store/store';
-import {check, request, PERMISSIONS, RESULTS} from 'react-native-permissions';
-import {Alert, AppState, AppStateStatus, Platform} from 'react-native';
+import {AppState, AppStateStatus} from 'react-native';
+import {requestStartupPermissions} from './src/utils/permissions';
 import Firebase from './src/firebase';
 import {queryClient} from './src/api/queryClient';
 
@@ -38,60 +38,8 @@ const App: React.FC = () => {
       // holding app launch, so the app would wait forever on the splash.
       SplashScreen.hide();
 
-      try {
-        
-        const checkAndRequestPermissions = async () => {
-          try {
-            const cameraStatus = await check(
-              Platform.OS === 'ios'
-                ? PERMISSIONS.IOS.CAMERA
-                : PERMISSIONS.ANDROID.CAMERA,
-            );
-
-            if (cameraStatus !== RESULTS.GRANTED) {
-              const newCameraStatus = await request(
-                Platform.OS === 'ios'
-                  ? PERMISSIONS.IOS.CAMERA
-                  : PERMISSIONS.ANDROID.CAMERA,
-              );
-
-              if (newCameraStatus !== RESULTS.GRANTED) {
-                Alert.alert(
-                  'Permission Required',
-                  'Camera permission is required to use this app.',
-                );
-              }
-            }
-
-            const locationStatus = await check(
-              Platform.OS === 'ios'
-                ? PERMISSIONS.IOS.LOCATION_WHEN_IN_USE
-                : PERMISSIONS.ANDROID.ACCESS_FINE_LOCATION,
-            );
-
-            if (locationStatus !== RESULTS.GRANTED) {
-              const newLocationStatus = await request(
-                Platform.OS === 'ios'
-                  ? PERMISSIONS.IOS.LOCATION_WHEN_IN_USE
-                  : PERMISSIONS.ANDROID.ACCESS_FINE_LOCATION,
-              );
-
-              if (newLocationStatus !== RESULTS.GRANTED) {
-                Alert.alert(
-                  'Permission Required',
-                  'Location permission is required to use this app.',
-                );
-              }
-            }
-          } catch (error) {
-            console.error('Permission request error:', error);
-          }
-        };
-
-        await checkAndRequestPermissions();
-      } catch (error) {
-        console.error('Permission request error:', error);
-      }
+      // Notifications, camera and location, asked one after another.
+      await requestStartupPermissions();
     };
 
     initializeApp();

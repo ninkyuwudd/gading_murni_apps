@@ -1,4 +1,4 @@
-import {PermissionsAndroid, Platform} from 'react-native';
+import {Platform} from 'react-native';
 import messaging from '@react-native-firebase/messaging';
 import PushNotificationIOS from '@react-native-community/push-notification-ios';
 import PushNotification from 'react-native-push-notification';
@@ -9,11 +9,8 @@ import {refreshAppData} from '../api/queryClient';
 
 export default class Notification {
   static async start() {
-    if (Platform.OS === 'android') {
-      PermissionsAndroid.request(
-        PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS,
-      );
-    }
+    // Notification permission is asked in order with the others at start-up
+    // (src/utils/permissions.ts), never in parallel.
     // Must be outside of any component LifeCycle (such as `componentDidMount`).
     PushNotification.configure({
       // (optional) Called when Token is generated (iOS and Android)
@@ -111,7 +108,7 @@ export default class Notification {
        * - if you are not using remote notification or do not have Firebase installed, use this:
        *     requestPermissions: Platform.OS === 'ios'
        */
-      requestPermissions: true,
+      requestPermissions: false,
     });
 
     // if receives remote notification while foreground

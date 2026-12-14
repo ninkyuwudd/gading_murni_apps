@@ -3,6 +3,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import BackgroundFetch from 'react-native-background-fetch';
 import Geolocation, {GeoPosition} from 'react-native-geolocation-service';
 import {config} from '../constants/Configs';
+import {startupPermissionsReady} from './permissions';
 
 /**
  * Hourly technician location while the technician has no job (free option,
@@ -116,6 +117,8 @@ export const backgroundLocationHeadlessTask = async (event: {
  * after that the technician can change it in the phone's settings.
  */
 export const requestBackgroundLocationPermission = async (): Promise<void> => {
+  // Never on top of the start-up prompts (only one dialog can show at a time).
+  await startupPermissionsReady;
   if (await AsyncStorage.getItem(DISCLOSURE_KEY)) {
     return;
   }
