@@ -79,16 +79,23 @@ const MachineCard: React.FC<IProps> = ({containerStyle}) => {
     <View style={containerStyle}>
       <View style={styles.infoContainer}>
         <Text style={styles.title}>{t('MachineModule.Card.Title')}</Text>
-        <TouchableOpacity
-          activeOpacity={0.8}
-          onPress={() =>
-            navigationRef.navigate('Machine', {
-              screen: 'AddMachine',
-              params: {},
-            })
-          }>
-          <Text style={styles.action}>{t('MachineModule.Card.Action')}</Text>
-        </TouchableOpacity>
+        <View style={{flexDirection: 'row', gap: 18}}>
+          <TouchableOpacity
+            activeOpacity={0.8}
+            onPress={() => navigationRef.navigate('MachineLabels')}>
+            <Text style={styles.action}>Cetak Label</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            activeOpacity={0.8}
+            onPress={() =>
+              navigationRef.navigate('Machine', {
+                screen: 'AddMachine',
+                params: {},
+              })
+            }>
+            <Text style={styles.action}>{t('MachineModule.Card.Action')}</Text>
+          </TouchableOpacity>
+        </View>
       </View>
       {!data || isLoading ? (
         <ActivityIndicator

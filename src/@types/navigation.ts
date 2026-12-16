@@ -19,6 +19,7 @@ export type RootNavigatorParamList = {
   Machine: NavigatorScreenParams<MachineStackNavigatorParamList> | undefined;
   QrScanner: {mode: 'machine' | 'activation'} | undefined;
   MachineInfo: {machineId: string};
+  MachineLabels: undefined;
 };
 
 export type OnboardingNavigationProp = NativeStackNavigationProp<

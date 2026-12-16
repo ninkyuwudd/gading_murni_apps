@@ -25,6 +25,8 @@ export type MachinesPaginated = {
 export type Machine = {
   id: string;
   name: string;
+  /** "kode barang|SN"; null while the serial number is missing. */
+  qr_code?: string | null;
   type: string;
   serial_number: string;
   purchased_date: string;

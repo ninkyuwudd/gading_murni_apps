@@ -60,6 +60,13 @@ export const getMachineHistory = async (id: string) =>
 export const getMachineLabelLink = async (id: string) =>
   ((await ApiClient.get(`/api/v1/machine/${id}/label-link`, silent)) as unknown as Body<{url: string}>).data_body.url;
 
+/** Printable page for several labels: the given machines, or all of mine. */
+export const getLabelsLink = async (params: {ids?: string[]; all?: boolean}) =>
+  ((await ApiClient.get('/api/v1/machine/label-link', {
+    params: {ids: params.ids?.join(','), all: params.all ? 1 : undefined},
+    ...silent,
+  })) as unknown as Body<{url: string; count: number}>).data_body.url;
+
 export const getActivation = async (code: string) =>
   ((await ApiClient.get(`/api/v1/auth/activation/${encodeURIComponent(code)}`, silent)) as unknown as Body<{
     activation: ActivationInfo;
