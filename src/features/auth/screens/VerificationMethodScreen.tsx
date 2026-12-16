@@ -47,28 +47,19 @@ const VerificationMethodScreen: React.FC = () => {
         <Text style={styles.verificationMethodDesc}>
           {t('verificationMethodDesc')}
         </Text>
-        <TouchableOpacity
-          activeOpacity={0.7}
-          style={styles.verificationMethodComponent}
-          onPress={() =>
-            toResetPassword
-              ? navigation.navigate('Otp', {
-                  otpType: 'Email',
-                  data: data,
-                })
-              : navigation.navigate('ForgetPassword', {otpType: 'Email'})
-          }>
+        {/* E-mail sending is not available yet: shown, but not clickable. */}
+        <View
+          accessibilityState={{disabled: true}}
+          style={[styles.verificationMethodComponent, {opacity: 0.5}]}>
           <SvgXml xml={ICONS.icnInbox} width={32} height={32} />
           <View style={styles.titleView}>
             <Text style={styles.label}>{t('viaEmail')}</Text>
             <Text style={styles.desc}>{t('viaEmailDesc')}</Text>
           </View>
-          <SvgXml
-            xml={ICONS.icnArrowRight(COLORS.primary)}
-            width={16}
-            height={16}
-          />
-        </TouchableOpacity>
+          <Text style={[styles.desc, {color: COLORS.primary, fontWeight: '700'}]}>
+            Segera hadir
+          </Text>
+        </View>
         <TouchableOpacity
           activeOpacity={0.7}
           style={styles.verificationMethodComponent}

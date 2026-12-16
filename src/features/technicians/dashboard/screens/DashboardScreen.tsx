@@ -15,6 +15,7 @@ import {Theme} from '../../../../@types/theme';
 import {FONTS_FAMILIES, IMAGES, SIZES} from '../../../../constants/theme';
 import {config} from '../../../../constants/Configs';
 import {useTranslation} from 'react-i18next';
+import {ScanQrCard} from '../../../qr';
 
 const Dashboard: React.FC = () => {
   const theme = useTheme() as unknown as Theme;
@@ -78,6 +79,12 @@ const Dashboard: React.FC = () => {
           </Text>
         </View>
       </View>
+      {/* Separate from the job flow: look up any unit and its history. */}
+      <ScanQrCard
+        title="Scan Mesin"
+        subtitle="Scan stiker QR di mesin untuk melihat data unit dan riwayat servisnya."
+        style={{marginHorizontal: 20, marginBottom: 16}}
+      />
       <Text style={styles.label}>{`${t('BookingModule.Card.Title')}`}</Text>
       <ScrollView
         style={styles.containerList}

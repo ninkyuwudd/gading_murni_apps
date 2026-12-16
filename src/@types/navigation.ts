@@ -17,6 +17,8 @@ export type RootNavigatorParamList = {
     | NavigatorScreenParams<TechnicianBottomTabNavigatorParamList>
     | undefined;
   Machine: NavigatorScreenParams<MachineStackNavigatorParamList> | undefined;
+  QrScanner: {mode: 'machine' | 'activation'} | undefined;
+  MachineInfo: {machineId: string};
 };
 
 export type OnboardingNavigationProp = NativeStackNavigationProp<
@@ -35,6 +37,7 @@ export type AuthStackNavigatorParamList = {
     toResetPassword: boolean;
     data?: RegisterDataBody | undefined;
   };
+  Activation: {code?: string} | undefined;
 };
 
 export type LoginNavigationProp = NativeStackNavigationProp<

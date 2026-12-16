@@ -1,7 +1,8 @@
 import React, {useState, useEffect} from 'react';
-import {ScrollView, StyleSheet, Text, View} from 'react-native';
+import {Alert, ScrollView, StyleSheet, Text, View} from 'react-native';
 import {useTranslation} from 'react-i18next';
 import {ScanBarcode} from '../../dashboard/components';
+import {errorMessage, scanMachine} from '../../../../api/services/QrServices';
 import {
   FormDateInput,
   FormInput,
@@ -113,14 +114,25 @@ const AddMyMachine: React.FC = () => {
     };
   }, []);
 
-  const onScanBarcode = (
+  // Scan the machine's QR sticker ("kode barang|SN") or a factory barcode
+  // (kode barang): fill in the machine type and serial number.
+  const onScanBarcode = async (
     barcode: string,
     setFieldValue: FormikHelpers<FormValues>['setFieldValue'],
   ) => {
-    const parseBarcode = JSON.parse(barcode) as string[];
-    setFieldValue('name', parseBarcode[0], false);
-    setFieldValue('type', parseBarcode[1], false);
-    setFieldValue('serial_number', parseBarcode[2], false);
+    try {
+      const res = await scanMachine(barcode);
+      if (res.result === 'new' && res.master_machine) {
+        setFieldValue('master_machine', res.master_machine, false);
+        if (res.serial_number) {
+          setFieldValue('serial_number', res.serial_number, false);
+        }
+      } else {
+        Alert.alert('Scan QR', 'Mesin ini sudah ada di daftar mesin Anda.');
+      }
+    } catch (error) {
+      Alert.alert('Scan QR', errorMessage(error, 'Kode tidak dikenali. Pilih mesin secara manual.'));
+    }
   };
 
   const onFieldSubmit = async (values: FormValues): Promise<void> => {

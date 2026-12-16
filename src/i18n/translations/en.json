@@ -50,8 +50,8 @@
         "email": "Invalid email"
     },
     "loginFieldFields": {
-        "email": "Email",
-        "emailPlaceHolder": "Input your email",
+        "email": "Email / WhatsApp number",
+        "emailPlaceHolder": "Input your email or WhatsApp number",
         "password": "Password",
         "passwordPlaceHolder": "Input your password"
     },

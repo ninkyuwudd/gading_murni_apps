@@ -50,8 +50,8 @@
         "email": "Email tidak sesuai"
     },
     "loginFieldFields": {
-        "email": "Email",
-        "emailPlaceHolder": "Masukan email Anda",
+        "email": "Email / No. WhatsApp",
+        "emailPlaceHolder": "Masukan email atau nomor WhatsApp",
         "password": "Kata Sandi",
         "passwordPlaceHolder": "Masukan kata sandi Anda"
     },

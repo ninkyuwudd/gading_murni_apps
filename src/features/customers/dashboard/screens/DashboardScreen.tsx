@@ -9,6 +9,7 @@ import {BannerCard} from '../components';
 import {Theme} from '../../../../@types/theme';
 import {ServiceCard} from '../../service/components';
 import {MachineCard} from '../../machine/components';
+import {ScanQrCard} from '../../../qr';
 import {DashboardNavigationProp} from '../../../../@types/navigation';
 import {useSelector} from 'react-redux';
 import {useCustomerDetail} from '../../../../api/hooks/useCustomer';
@@ -101,6 +102,11 @@ const Dashboard: React.FC = () => {
         contentContainerStyle={styles.contentContainerStyle}
         showsVerticalScrollIndicator={false}>
         <BannerCard containerStyle={{marginTop: 8}} />
+        <ScanQrCard
+          title="Scan QR Mesin"
+          subtitle="Lapor kerusakan atau lihat rekam medis cukup dengan scan stiker di mesin."
+          style={{marginHorizontal: 20, marginTop: 16, marginBottom: 4}}
+        />
         <View style={styles.container}>
           <MachineCard containerStyle={{marginBottom: 20}} />
           <View style={styles.divider} />

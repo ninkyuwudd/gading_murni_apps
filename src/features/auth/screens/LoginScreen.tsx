@@ -189,6 +189,21 @@ const Login: React.FC = () => {
             </TouchableOpacity>
           </View>
         )}
+        {!keyboardShown && (
+          <TouchableOpacity
+            activeOpacity={0.8}
+            disabled={isLoading}
+            style={{marginTop: 12, marginBottom: 24}}
+            onPress={() => navigation.navigate('Activation')}>
+            <Text
+              style={[
+                styles.forgotBtnText,
+                {color: theme.colors.primary, textAlign: 'center'},
+              ]}>
+              Punya QR Aktivasi dari teknisi? Aktivasi Akun
+            </Text>
+          </TouchableOpacity>
+        )}
       </View>
     </ScrollView>
   );

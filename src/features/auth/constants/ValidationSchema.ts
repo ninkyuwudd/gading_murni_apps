@@ -4,9 +4,17 @@ import {ChangePasswordForm} from '../../../@types/auth';
 
 export const loginValidationSchema = () =>
   yup.object().shape({
+    // E-mail or WhatsApp number.
     email: yup
       .string()
-      .email(i18n.t('loginFormValidation.email'))
+      .test(
+        'email-or-phone',
+        'Masukkan email atau nomor WhatsApp yang benar',
+        value =>
+          !value ||
+          /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim()) ||
+          /^(\+62|62|0)8[0-9]{6,13}$/.test(value.replace(/[\s-]/g, '')),
+      )
       .required(
         i18n.t('loginFormValidation.required', {
           field: i18n.t('loginFieldFields.email'),

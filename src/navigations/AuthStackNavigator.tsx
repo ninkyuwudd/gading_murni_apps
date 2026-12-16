@@ -13,6 +13,7 @@ import {
   VerificationMethodScreen,
 } from '../features/auth';
 import useGlobalScreenOptions from '../hooks/useGlobalScreenOptions';
+import {ActivationScreen} from '../features/qr';
 
 const Stack = createNativeStackNavigator<AuthStackNavigatorParamList>();
 
@@ -41,6 +42,13 @@ const StackNavigator: React.FC = () => {
         component={RegisterScreen}
         options={{
           headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="Activation"
+        component={ActivationScreen}
+        options={{
+          title: 'Aktivasi Akun',
         }}
       />
       <Stack.Screen

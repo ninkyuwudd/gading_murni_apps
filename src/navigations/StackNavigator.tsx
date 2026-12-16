@@ -13,6 +13,7 @@ import CustomerBottomTabNavigator from './customers/CustomerBottomTabNavigator';
 import TechnicianBottomTabNavigator from './technicians/TechnicianBottomTabNavigator';
 import MachineStackNavigator from './customers/MachineStackNavigator';
 import {UserType} from '../@types/auth';
+import {MachineInfoScreen, QrScannerScreen} from '../features/qr';
 
 const Stack = createNativeStackNavigator<RootNavigatorParamList>();
 
@@ -54,6 +55,16 @@ const StackNavigator: React.FC = () => {
           component={TechnicianBottomTabNavigator}
         />
         <Stack.Screen name="Machine" component={MachineStackNavigator} />
+        <Stack.Screen
+          name="QrScanner"
+          component={QrScannerScreen}
+          options={{headerShown: true, title: 'Scan QR'}}
+        />
+        <Stack.Screen
+          name="MachineInfo"
+          component={MachineInfoScreen}
+          options={{headerShown: true, title: 'Informasi Mesin'}}
+        />
       </Stack.Navigator>
     </>
   );
