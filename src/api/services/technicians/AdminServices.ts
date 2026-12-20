@@ -7,6 +7,7 @@ import {
   TechnicianOnLocationRequestPayload,
   AfterServiceRequestPayload,
   AfterServiceItemsRequestPayload,
+  NoteSuggestionsResponse,
 } from '../../../@types/service';
 import ApiClient from '../../ApiClient';
 
@@ -60,11 +61,12 @@ export const updateDetailAdminServices = async (
 export const acceptDetailAdminServices = async (
   id: string,
   branchId: string,
+  note?: string,
 ): Promise<AdminServicesDetailResponse> => {
   try {
     const response: AdminServicesDetailResponse = await ApiClient.put(
       `/api/v1/admin/service/${id}/accepted`,
-      {branch_id: branchId},
+      {branch_id: branchId, note: note?.trim() || undefined},
     );
 
     return response;
@@ -136,3 +138,6 @@ export const afterServiceItemsAdminServices = async (
     throw error;
   }
 };
+
+export const getNoteSuggestions = async (): Promise<NoteSuggestionsResponse> =>
+  ApiClient.get('/api/v1/admin/note-suggestion', {silentError: true} as any);

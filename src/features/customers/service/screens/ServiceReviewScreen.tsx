@@ -74,6 +74,8 @@ const ServiceReview: React.FC = () => {
         {({values}) => (
           <>
             <ScrollView
+              automaticallyAdjustKeyboardInsets
+              keyboardShouldPersistTaps="handled"
               showsVerticalScrollIndicator={false}
               contentContainerStyle={[
                 defaultStyleSheet.scrollScreenContainer,

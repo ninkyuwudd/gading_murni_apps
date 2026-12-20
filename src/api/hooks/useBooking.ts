@@ -65,6 +65,7 @@ export const useBookings = (
   useInfiniteQuery({
     ...config,
     queryKey: getQueryKey('bookings', params),
+    refetchInterval: 30000,
     queryFn: ({pageParam}) =>
       getBookings({
         page: pageParam as number,
@@ -91,8 +92,9 @@ export const useBookingDetail = (
   id: string,
 ): UseQueryResult<BookingDetailResponse, Error> =>
   useQuery({
-    queryKey: getQueryKey('booking-detail'),
+    queryKey: [...getQueryKey('booking-detail'), id],
     queryFn: () => getBookingDetail(id),
+    refetchInterval: 30000,
   });
 
 export const useServiceRating = (): UseMutationResult<

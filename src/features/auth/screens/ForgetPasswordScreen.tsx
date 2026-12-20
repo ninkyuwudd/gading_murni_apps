@@ -67,6 +67,8 @@ const ForgetPassword: React.FC = () => {
 
   return (
     <ScrollView
+      automaticallyAdjustKeyboardInsets
+      keyboardShouldPersistTaps="handled"
       showsVerticalScrollIndicator={false}
       contentContainerStyle={{flexGrow: 1}}>
       <View style={styles.container}>

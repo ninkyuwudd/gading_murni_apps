@@ -80,6 +80,7 @@ const CustomerBottomTabNavigator = () => {
       <Tab.Navigator
         screenOptions={({route}) => ({
           tabBarShowLabel: true,
+          tabBarHideOnKeyboard: true,
           tabBarActiveTintColor: theme.colors.primary,
           tabBarInactiveTintColor: theme.colors.placeHolder,
           tabBarLabelStyle: {
@@ -128,9 +129,12 @@ const CustomerBottomTabNavigator = () => {
         <Tab.Screen
           name="BookingTab"
           component={BookingStackNavigator}
-          listeners={() => ({
-            tabPress: () => {
+          listeners={({navigation}) => ({
+            // Always open the booking LIST, not the detail left open earlier.
+            tabPress: e => {
               refetch();
+              e.preventDefault();
+              navigation.navigate('BookingTab', {screen: 'Booking'});
             },
           })}
           options={{

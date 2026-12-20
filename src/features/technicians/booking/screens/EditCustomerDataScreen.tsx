@@ -43,6 +43,7 @@ import {
   FormRegenciesSelector,
   FormVillagesSelector,
   FormMasterMachinesSelector,
+  AdminNoteInput,
 } from '../../../../components';
 import {FONTS_FAMILIES, SIZES} from '../../../../constants/theme';
 import {errorFormValidation} from '../../../../utils/Validations';
@@ -62,6 +63,8 @@ const EditCustomerData: React.FC = () => {
   const {mutate, status} = useAcceptAdminServicesDetail();
   const loadingUpdate = status === 'pending';
 
+  // Note saved with the acceptance (kept outside Formik: it is not customer data).
+  const [adminNote, setAdminNote] = useState('');
   const [initialValues, setInitialValues] = useState<CustomerDataFormValues>(
     customerDataDefaultValue,
   );
@@ -114,6 +117,7 @@ const EditCustomerData: React.FC = () => {
         data: payload,
         branchId: values.nearestBranch.id,
         updateOnly: disableEdit,
+        note: disableEdit ? undefined : adminNote,
       },
       {
         onSuccess: () => {
@@ -121,7 +125,11 @@ const EditCustomerData: React.FC = () => {
           // Back to the job list (not the job detail).
           navigation.popToTop();
         },
-        onError: () => Toast.show('Gagal menyimpan atau menerima booking. Periksa cabang yang dipilih dan coba lagi.', Toast.LONG),
+        onError: () =>
+          Toast.show(
+            'Gagal menyimpan atau menerima booking. Periksa cabang yang dipilih dan coba lagi.',
+            Toast.LONG,
+          ),
       },
     );
   };
@@ -136,6 +144,8 @@ const EditCustomerData: React.FC = () => {
 
   return (
     <ScrollView
+      automaticallyAdjustKeyboardInsets
+      keyboardShouldPersistTaps="handled"
       showsVerticalScrollIndicator={false}
       contentContainerStyle={[
         styles.screenContainer,
@@ -199,14 +209,10 @@ const EditCustomerData: React.FC = () => {
                   <FormBranchesSelector
                     name="nearestBranch"
                     label="*Cabang penanggung jawab service"
-                    editable={
-                      Boolean(values.regency.code.length) &&
-                      !isLoading &&
-                      !loadingUpdate &&
-                      !disableEdit
-                    }
+                    editable={!isLoading && !loadingUpdate && !disableEdit}
+                    allBranches
                     cityId={values.regency.code}
-                  cityName={values.regency.regency}
+                    cityName={values.regency.regency}
                   />
                   <View style={styles.formRowContainer}>
                     <View style={styles.formItemRowRightContainer}>
@@ -230,10 +236,6 @@ const EditCustomerData: React.FC = () => {
                           setFieldValue(
                             'postalCode',
                             customerDataDefaultValue.postalCode,
-                          );
-                          setFieldValue(
-                            'nearestBranch',
-                            initialValues.nearestBranch,
                           );
                         }}
                       />
@@ -261,10 +263,6 @@ const EditCustomerData: React.FC = () => {
                           setFieldValue(
                             'postalCode',
                             customerDataDefaultValue.postalCode,
-                          );
-                          setFieldValue(
-                            'nearestBranch',
-                            initialValues.nearestBranch,
                           );
                         }}
                       />
@@ -385,6 +383,13 @@ const EditCustomerData: React.FC = () => {
                       />
                     </View>
                   </View>
+                  {!disableEdit && (
+                    <AdminNoteInput
+                      value={adminNote}
+                      onChange={setAdminNote}
+                      editable={!isLoading && !loadingUpdate}
+                    />
+                  )}
                   <Button
                     title={t('saveLabel')}
                     onPress={() => {

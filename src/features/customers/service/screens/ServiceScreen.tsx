@@ -47,6 +47,7 @@ const Service: React.FC = () => {
       />
       <CallToAction />
       <FlatList
+        keyboardShouldPersistTaps="handled"
         data={data?.pages || []}
         showsVerticalScrollIndicator={false}
         keyExtractor={(item, index) => index.toString()}

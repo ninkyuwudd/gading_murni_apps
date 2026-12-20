@@ -7,12 +7,10 @@ import {
   Text,
   TouchableOpacity,
   Dimensions,
-  KeyboardAvoidingView,
-  Platform,
   ScrollView,
 } from 'react-native';
 import {FONTS_FAMILIES, IMAGES, SIZES} from '../../../constants/theme';
-import {FormInput, Button} from '../../../components';
+import {FormInput, Button, KeyboardAvoider} from '../../../components';
 import {Formik} from 'formik';
 import i18n from '../../../i18n/i18n.config';
 import {ObjectSchema} from 'yup';
@@ -94,9 +92,7 @@ const Register: React.FC = () => {
   };
 
   return (
-    <KeyboardAvoidingView
-      style={{flex: 1}}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <KeyboardAvoider>
       <ScrollView
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
@@ -197,7 +193,7 @@ const Register: React.FC = () => {
           </Text>
         </View>
       </ScrollView>
-    </KeyboardAvoidingView>
+    </KeyboardAvoider>
   );
 };
 

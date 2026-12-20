@@ -16,7 +16,7 @@ import {useTranslation} from 'react-i18next';
 import {Theme} from '../../../../@types/theme';
 import {FONTS_FAMILIES, IMAGES, SIZES} from '../../../../constants/theme';
 import {ServiceRatingScreenProps} from '../../../../@types/navigation';
-import {Button, FormInput} from '../../../../components';
+import {Button, FormInput, KeyboardAvoider} from '../../../../components';
 import {
   useBookingDetail,
   useServiceRating,
@@ -83,7 +83,7 @@ const ServiceRating: React.FC = () => {
   };
 
   return (
-    <View style={{flex: 1}}>
+    <KeyboardAvoider>
       <Formik
         initialValues={initialValues}
         validationSchema={formValidationSchema}
@@ -92,6 +92,7 @@ const ServiceRating: React.FC = () => {
         {({handleSubmit, values, errors, setFieldValue, touched}) => (
           <>
             <ScrollView
+              keyboardShouldPersistTaps="handled"
               showsVerticalScrollIndicator={false}
               contentContainerStyle={[
                 defaultStyleSheet.scrollScreenContainer,
@@ -174,7 +175,7 @@ const ServiceRating: React.FC = () => {
           </>
         )}
       </Formik>
-    </View>
+    </KeyboardAvoider>
   );
 };
 

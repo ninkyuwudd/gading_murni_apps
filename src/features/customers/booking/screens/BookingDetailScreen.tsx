@@ -54,6 +54,8 @@ const BookingDetail: React.FC = () => {
 
   return (
     <ScrollView
+      automaticallyAdjustKeyboardInsets
+      keyboardShouldPersistTaps="handled"
       showsVerticalScrollIndicator={false}
       contentContainerStyle={[
         styles.screenContainer,

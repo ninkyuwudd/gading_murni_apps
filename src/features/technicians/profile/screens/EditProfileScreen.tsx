@@ -1,6 +1,6 @@
 /* eslint-disable react-native/no-inline-styles */
 import React, {useState, useEffect, useCallback} from 'react';
-import {StyleSheet, View} from 'react-native';
+import {StyleSheet, View, ScrollView} from 'react-native';
 import {ObjectSchema} from 'yup';
 import {FormInput, Button} from '../../../../components';
 import {Formik} from 'formik';
@@ -75,7 +75,11 @@ const EditProfile: React.FC = () => {
   };
 
   return (
-    <View style={styles.container}>
+    <ScrollView
+      automaticallyAdjustKeyboardInsets
+      keyboardShouldPersistTaps="handled"
+      style={styles.scroll}
+      contentContainerStyle={styles.container}>
       <Formik
         initialValues={initialValues}
         validationSchema={formValidationSchema}
@@ -114,13 +118,16 @@ const EditProfile: React.FC = () => {
           </View>
         )}
       </Formik>
-    </View>
+    </ScrollView>
   );
 };
 
 const styles = StyleSheet.create({
-  container: {
+  scroll: {
     flex: 1,
+  },
+  container: {
+    flexGrow: 1,
     padding: 20,
   },
   itemContainer: {

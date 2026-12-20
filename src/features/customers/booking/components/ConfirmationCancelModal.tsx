@@ -7,6 +7,7 @@ import {
   StyleSheet,
   Animated,
   Image,
+  ScrollView,
 } from 'react-native';
 import {useTranslation} from 'react-i18next';
 import {FONTS_FAMILIES, IMAGES, SIZES} from '../../../../constants/theme';
@@ -116,114 +117,120 @@ const ConfirmationCancelModal: React.FC<IProps> = ({
         ...styles.actionContainer,
       }}>
       <View style={styles.devider} />
-      <Animated.View
-        style={{
-          transform: [{translateY: step === 'initial' ? 0 : slideAnim}],
-        }}>
-        {step === 'initial' && (
-          <View>
-            <Text style={styles.title}>{`${t(
-              'BookingModule.BookingDetail.CancelConfirmation.Header',
-            )}?`}</Text>
-            <Text style={styles.confirmationDesc}>
-              {t('BookingModule.BookingDetail.CancelConfirmation.Question')}{' '}
-              <Text style={{fontFamily: FONTS_FAMILIES.semiBold}}>
-                {bookingData.data_body.service.booking_code}
+      <ScrollView
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}>
+        <Animated.View
+          style={{
+            transform: [{translateY: step === 'initial' ? 0 : slideAnim}],
+          }}>
+          {step === 'initial' && (
+            <View>
+              <Text style={styles.title}>{`${t(
+                'BookingModule.BookingDetail.CancelConfirmation.Header',
+              )}?`}</Text>
+              <Text style={styles.confirmationDesc}>
+                {t('BookingModule.BookingDetail.CancelConfirmation.Question')}{' '}
+                <Text style={{fontFamily: FONTS_FAMILIES.semiBold}}>
+                  {bookingData.data_body.service.booking_code}
+                </Text>
               </Text>
-            </Text>
-            <Button
-              title={t(
-                'BookingModule.BookingDetail.CancelConfirmation.Continue',
-              )}
-              onPress={() => handleChangeStep('form')}
-              outline
-              danger
-              style={{marginTop: 40}}
-            />
-            <TouchableOpacity
-              activeOpacity={0.8}
-              onPress={() => actionSheetRef.current?.hide()}
-              style={styles.btnCancel}>
-              <Text style={styles.btnCancelLabel}>
-                {t('BookingModule.BookingDetail.CancelConfirmation.Back')}
+              <Button
+                title={t(
+                  'BookingModule.BookingDetail.CancelConfirmation.Continue',
+                )}
+                onPress={() => handleChangeStep('form')}
+                outline
+                danger
+                style={{marginTop: 40}}
+              />
+              <TouchableOpacity
+                activeOpacity={0.8}
+                onPress={() => actionSheetRef.current?.hide()}
+                style={styles.btnCancel}>
+                <Text style={styles.btnCancelLabel}>
+                  {t('BookingModule.BookingDetail.CancelConfirmation.Back')}
+                </Text>
+              </TouchableOpacity>
+            </View>
+          )}
+          {step === 'form' && (
+            <View>
+              <Text style={styles.title}>{`${t(
+                'BookingModule.BookingDetail.CancelConfirmation.Header',
+              )}?`}</Text>
+              <Formik
+                initialValues={initialValues}
+                validationSchema={formValidationSchema}
+                enableReinitialize={true}
+                onSubmit={onFieldSubmit}>
+                {({handleSubmit, values}) => (
+                  <>
+                    <FormInput
+                      name="reasons"
+                      label={`*${t(
+                        'BookingModule.BookingDetail.CancelConfirmation.Form.Fields.Reasons',
+                      )}`}
+                      placeholder={t(
+                        'BookingModule.BookingDetail.CancelConfirmation.Form.Fields.ReasonsPlaceHolder',
+                      )}
+                      multiline
+                    />
+                    <Button
+                      title={t(
+                        'BookingModule.BookingDetail.CancelConfirmation.Cancel',
+                      )}
+                      outline
+                      danger
+                      disabled={isLoading}
+                      loading={isLoading}
+                      onPress={() => {
+                        handleSubmit();
+                        errorFormValidation(values, formValidationSchema);
+                      }}
+                      style={{marginTop: 40}}
+                    />
+                    <TouchableOpacity
+                      activeOpacity={0.8}
+                      onPress={() => actionSheetRef.current?.hide()}
+                      disabled={isLoading}
+                      style={styles.btnCancel}>
+                      <Text style={styles.btnCancelLabel}>
+                        {t(
+                          'BookingModule.BookingDetail.CancelConfirmation.Back',
+                        )}
+                      </Text>
+                    </TouchableOpacity>
+                  </>
+                )}
+              </Formik>
+            </View>
+          )}
+          {step === 'confirmed' && (
+            <View>
+              <Image
+                source={IMAGES.bookingCancel}
+                resizeMode="contain"
+                style={{width: 80, height: 80, alignSelf: 'center'}}
+              />
+              <Text style={styles.title}>{`${t(
+                'BookingModule.BookingDetail.CancelConfirmation.Header',
+              )}`}</Text>
+              <Text style={styles.confirmationDesc}>
+                {t('BookingModule.BookingDetail.CancelConfirmation.Desc')}
               </Text>
-            </TouchableOpacity>
-          </View>
-        )}
-        {step === 'form' && (
-          <View>
-            <Text style={styles.title}>{`${t(
-              'BookingModule.BookingDetail.CancelConfirmation.Header',
-            )}?`}</Text>
-            <Formik
-              initialValues={initialValues}
-              validationSchema={formValidationSchema}
-              enableReinitialize={true}
-              onSubmit={onFieldSubmit}>
-              {({handleSubmit, values}) => (
-                <>
-                  <FormInput
-                    name="reasons"
-                    label={`*${t(
-                      'BookingModule.BookingDetail.CancelConfirmation.Form.Fields.Reasons',
-                    )}`}
-                    placeholder={t(
-                      'BookingModule.BookingDetail.CancelConfirmation.Form.Fields.ReasonsPlaceHolder',
-                    )}
-                    multiline
-                  />
-                  <Button
-                    title={t(
-                      'BookingModule.BookingDetail.CancelConfirmation.Cancel',
-                    )}
-                    outline
-                    danger
-                    disabled={isLoading}
-                    loading={isLoading}
-                    onPress={() => {
-                      handleSubmit();
-                      errorFormValidation(values, formValidationSchema);
-                    }}
-                    style={{marginTop: 40}}
-                  />
-                  <TouchableOpacity
-                    activeOpacity={0.8}
-                    onPress={() => actionSheetRef.current?.hide()}
-                    disabled={isLoading}
-                    style={styles.btnCancel}>
-                    <Text style={styles.btnCancelLabel}>
-                      {t('BookingModule.BookingDetail.CancelConfirmation.Back')}
-                    </Text>
-                  </TouchableOpacity>
-                </>
-              )}
-            </Formik>
-          </View>
-        )}
-        {step === 'confirmed' && (
-          <View>
-            <Image
-              source={IMAGES.bookingCancel}
-              resizeMode="contain"
-              style={{width: 80, height: 80, alignSelf: 'center'}}
-            />
-            <Text style={styles.title}>{`${t(
-              'BookingModule.BookingDetail.CancelConfirmation.Header',
-            )}`}</Text>
-            <Text style={styles.confirmationDesc}>
-              {t('BookingModule.BookingDetail.CancelConfirmation.Desc')}
-            </Text>
-            <Button
-              title={t('Actions.Close')}
-              onPress={() => {
-                actionSheetRef.current?.hide();
-                refetch();
-              }}
-              style={{marginTop: 40, marginBottom: 20}}
-            />
-          </View>
-        )}
-      </Animated.View>
+              <Button
+                title={t('Actions.Close')}
+                onPress={() => {
+                  actionSheetRef.current?.hide();
+                  refetch();
+                }}
+                style={{marginTop: 40, marginBottom: 20}}
+              />
+            </View>
+          )}
+        </Animated.View>
+      </ScrollView>
     </ActionSheet>
   );
 };

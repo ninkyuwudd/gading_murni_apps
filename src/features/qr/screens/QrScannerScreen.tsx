@@ -4,9 +4,7 @@ import {
   ActivityIndicator,
   Alert,
   FlatList,
-  KeyboardAvoidingView,
   Modal,
-  Platform,
   StyleSheet,
   Text,
   TextInput,
@@ -20,7 +18,7 @@ import {
   useCodeScanner,
 } from 'react-native-vision-camera';
 import {FONTS_FAMILIES, SIZES} from '../../../constants/theme';
-import {Button} from '../../../components';
+import {Button, KeyboardAvoider} from '../../../components';
 import {navigationRef} from '../../../navigations/navigationService';
 import {
   errorMessage,
@@ -70,7 +68,10 @@ const QrScannerScreen: React.FC = () => {
         return;
       }
       if (/^GMACT:/i.test(value)) {
-        Alert.alert('QR Aktivasi', 'Ini QR untuk aktivasi akun, bukan label mesin.');
+        Alert.alert(
+          'QR Aktivasi',
+          'Ini QR untuk aktivasi akun, bukan label mesin.',
+        );
         handled.current = false;
         return;
       }
@@ -124,9 +125,7 @@ const QrScannerScreen: React.FC = () => {
   };
 
   return (
-    <KeyboardAvoidingView
-      style={styles.container}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <KeyboardAvoider style={styles.container}>
       <View style={styles.cameraBox}>
         {allowed && device ? (
           <Camera
@@ -143,7 +142,13 @@ const QrScannerScreen: React.FC = () => {
           </Text>
         )}
         <View pointerEvents="none" style={styles.frame} />
-        {busy && <ActivityIndicator size="large" color="#FFFFFF" style={styles.loader} />}
+        {busy && (
+          <ActivityIndicator
+            size="large"
+            color="#FFFFFF"
+            style={styles.loader}
+          />
+        )}
       </View>
       <View style={styles.bottom}>
         <Text style={styles.title}>
@@ -152,7 +157,9 @@ const QrScannerScreen: React.FC = () => {
             : 'Arahkan kamera ke stiker QR pada mesin'}
         </Text>
         <Text style={styles.label}>
-          {mode === 'activation' ? 'Atau ketik kode aktivasi' : 'Atau cari dengan nomor seri'}
+          {mode === 'activation'
+            ? 'Atau ketik kode aktivasi'
+            : 'Atau cari dengan nomor seri'}
         </Text>
         <View style={{flexDirection: 'row', gap: 10}}>
           <TextInput
@@ -164,7 +171,11 @@ const QrScannerScreen: React.FC = () => {
             style={styles.input}
             onSubmitEditing={submitManual}
           />
-          <Button title="Cari" onPress={submitManual} style={{paddingHorizontal: 22}} />
+          <Button
+            title="Cari"
+            onPress={submitManual}
+            style={{paddingHorizontal: 22}}
+          />
         </View>
       </View>
       <Modal visible={!!choices} transparent animationType="slide">
@@ -172,6 +183,7 @@ const QrScannerScreen: React.FC = () => {
           <View style={styles.sheet}>
             <Text style={styles.sheetTitle}>Pilih unit (nomor seri)</Text>
             <FlatList
+              keyboardShouldPersistTaps="handled"
               data={choices ?? []}
               keyExtractor={item => item.id}
               renderItem={({item}) => (
@@ -182,7 +194,9 @@ const QrScannerScreen: React.FC = () => {
                     openMachine(item);
                   }}>
                   <Text style={styles.choiceName}>{item.name}</Text>
-                  <Text style={styles.choiceSn}>SN {item.serial_number || '-'}</Text>
+                  <Text style={styles.choiceSn}>
+                    SN {item.serial_number || '-'}
+                  </Text>
                   {item.owner?.name ? (
                     <Text style={styles.choiceSn}>{item.owner.name}</Text>
                   ) : null}
@@ -200,13 +214,18 @@ const QrScannerScreen: React.FC = () => {
           </View>
         </View>
       </Modal>
-    </KeyboardAvoidingView>
+    </KeyboardAvoider>
   );
 };
 
 const styles = StyleSheet.create({
   container: {flex: 1, backgroundColor: '#0E1726'},
-  cameraBox: {flex: 1, alignItems: 'center', justifyContent: 'center', overflow: 'hidden'},
+  cameraBox: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    overflow: 'hidden',
+  },
   frame: {
     width: 240,
     height: 240,
@@ -215,9 +234,20 @@ const styles = StyleSheet.create({
     borderRadius: 18,
   },
   loader: {position: 'absolute'},
-  note: {color: '#FFFFFF', fontFamily: FONTS_FAMILIES.medium, fontSize: SIZES.font, position: 'absolute', top: 40},
+  note: {
+    color: '#FFFFFF',
+    fontFamily: FONTS_FAMILIES.medium,
+    fontSize: SIZES.font,
+    position: 'absolute',
+    top: 40,
+  },
   bottom: {padding: 20, gap: 10, backgroundColor: '#0E1726'},
-  title: {color: '#FFFFFF', fontFamily: FONTS_FAMILIES.bold, fontSize: 17, textAlign: 'center'},
+  title: {
+    color: '#FFFFFF',
+    fontFamily: FONTS_FAMILIES.bold,
+    fontSize: 17,
+    textAlign: 'center',
+  },
   label: {color: '#C9D6E3', fontFamily: FONTS_FAMILIES.regular, fontSize: 14},
   input: {
     flex: 1,
@@ -228,12 +258,35 @@ const styles = StyleSheet.create({
     fontFamily: FONTS_FAMILIES.medium,
     color: '#081A4A',
   },
-  sheetBackdrop: {flex: 1, backgroundColor: 'rgba(0,0,0,0.4)', justifyContent: 'flex-end'},
-  sheet: {backgroundColor: '#FFFFFF', borderTopLeftRadius: 20, borderTopRightRadius: 20, padding: 20, maxHeight: '70%', gap: 12},
+  sheetBackdrop: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.4)',
+    justifyContent: 'flex-end',
+  },
+  sheet: {
+    backgroundColor: '#FFFFFF',
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
+    padding: 20,
+    maxHeight: '70%',
+    gap: 12,
+  },
   sheetTitle: {fontFamily: FONTS_FAMILIES.bold, fontSize: 17, color: '#081A4A'},
-  choice: {paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: '#E6EBF1'},
-  choiceName: {fontFamily: FONTS_FAMILIES.semiBold, fontSize: 15, color: '#081A4A'},
-  choiceSn: {fontFamily: FONTS_FAMILIES.regular, fontSize: 13, color: '#5B6B7C'},
+  choice: {
+    paddingVertical: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: '#E6EBF1',
+  },
+  choiceName: {
+    fontFamily: FONTS_FAMILIES.semiBold,
+    fontSize: 15,
+    color: '#081A4A',
+  },
+  choiceSn: {
+    fontFamily: FONTS_FAMILIES.regular,
+    fontSize: 13,
+    color: '#5B6B7C',
+  },
 });
 
 export default QrScannerScreen;

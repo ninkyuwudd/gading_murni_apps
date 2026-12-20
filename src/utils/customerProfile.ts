@@ -22,7 +22,9 @@ export const getMissingProfileStep = (
     !isFilled(profile?.address_detail) ||
     !isFilled(profile?.address_province) ||
     !isFilled(profile?.address_city) ||
-    !isFilled(profile?.address_district)
+    !isFilled(profile?.address_district) ||
+    // The branch is part of the order number, so it is required too.
+    !user.branches?.length
   ) {
     return 'address';
   }

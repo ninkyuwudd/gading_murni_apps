@@ -167,9 +167,15 @@ export const locationValidationSchema = () =>
         field: i18n.t('CustomerModule.Location.Form.Fields.FullAddress'),
       }),
     ),
-    // Optional: the customer's city may have no branch to pick.
+    // Required: the branch is part of every order number. Any branch can be
+    // picked (not limited to the customer's city).
     nearestBranch: yup
       .mixed<BranchSelection>()
       .default({id: '', name: ''})
-      .defined(),
+      .defined()
+      .test(
+        'branch-required',
+        'Pilih cabang terlebih dahulu.',
+        value => Boolean(value?.id),
+      ),
   });

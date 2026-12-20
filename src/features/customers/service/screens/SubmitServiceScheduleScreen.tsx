@@ -142,6 +142,8 @@ const SubmitServiceSchedule: React.FC = () => {
 
   return (
     <ScrollView
+      automaticallyAdjustKeyboardInsets
+      keyboardShouldPersistTaps="handled"
       showsVerticalScrollIndicator={false}
       contentContainerStyle={styles.screenContiner}>
       <InfoCardMachine machineId={machineId} />

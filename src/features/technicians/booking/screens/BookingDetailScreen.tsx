@@ -32,7 +32,7 @@ import {
   useAdminServicesDetail,
 } from '../../../../api/hooks/useAdminServices';
 import {ServiceStatus} from '../../../../@types/booking';
-import {Button} from '../../../../components';
+import {AdminNoteCard, Button} from '../../../../components';
 import {useTranslation} from 'react-i18next';
 import {ActionSheetRef} from 'react-native-actions-sheet';
 import {useSelector} from 'react-redux';
@@ -133,8 +133,7 @@ const BookingDetail: React.FC = () => {
 
   const technicianOnLocation = () =>
     ((bookingStatus === ServiceStatus.OnGoing && userType === 'TECH') ||
-      (bookingStatus === ServiceStatus.OnGoingAlt &&
-        userType === 'TECH')) && (
+      (bookingStatus === ServiceStatus.OnGoingAlt && userType === 'TECH')) && (
       <View style={{padding: 20}}>
         <Button
           title={t('technicianOnLocationLabel')}
@@ -162,6 +161,8 @@ const BookingDetail: React.FC = () => {
 
   return (
     <ScrollView
+      automaticallyAdjustKeyboardInsets
+      keyboardShouldPersistTaps="handled"
       ref={ref}
       onScroll={handleScroll}
       scrollEventThrottle={16}
@@ -188,6 +189,11 @@ const BookingDetail: React.FC = () => {
                 currentStatus={data?.data_body.service.status as number}
               />
             )}
+          <AdminNoteCard
+            note={data?.data_body.service.admin_note}
+            by={data?.data_body.service.admin_note_by_name}
+            at={data?.data_body.service.admin_note_at}
+          />
           <CustomerData data={data!} />
           <View style={styles.divider} />
           <ServiceData data={data!} />

@@ -81,6 +81,8 @@ const ResetPassword = () => {
 
   return (
     <ScrollView
+      automaticallyAdjustKeyboardInsets
+      keyboardShouldPersistTaps="handled"
       contentContainerStyle={styles.container}
       showsVerticalScrollIndicator={false}>
       <Formik

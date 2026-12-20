@@ -21,6 +21,7 @@ import {
   FormInputLocation,
   FormInput,
   FormUploadMultipleImages,
+  AdminNoteCard,
 } from '../../../../components';
 import {
   BookingDetailResponse,
@@ -196,6 +197,11 @@ const BookingInformation: React.FC<IProps> = ({data, refetch}) => {
             'BookingModule.Item.BookingCode',
           )}: #${data.data_body.service.booking_code}`}</Text>
         </View>
+        <AdminNoteCard
+          note={data.data_body.service.admin_note}
+          by={data.data_body.service.admin_note_by_name}
+          at={data.data_body.service.admin_note_at}
+        />
         <Formik
           initialValues={initialValues}
           validationSchema={requestScheduleValidationSchema}

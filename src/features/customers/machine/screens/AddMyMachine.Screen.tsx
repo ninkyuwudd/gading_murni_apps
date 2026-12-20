@@ -131,7 +131,10 @@ const AddMyMachine: React.FC = () => {
         Alert.alert('Scan QR', 'Mesin ini sudah ada di daftar mesin Anda.');
       }
     } catch (error) {
-      Alert.alert('Scan QR', errorMessage(error, 'Kode tidak dikenali. Pilih mesin secara manual.'));
+      Alert.alert(
+        'Scan QR',
+        errorMessage(error, 'Kode tidak dikenali. Pilih mesin secara manual.'),
+      );
     }
   };
 
@@ -172,7 +175,10 @@ const AddMyMachine: React.FC = () => {
 
   return (
     <View style={styles.container}>
-      <ScrollView contentContainerStyle={styles.contentContainerStyle}>
+      <ScrollView
+        automaticallyAdjustKeyboardInsets
+        keyboardShouldPersistTaps="handled"
+        contentContainerStyle={styles.contentContainerStyle}>
         <Formik
           initialValues={initialValues}
           validationSchema={formAddMachineValidationSchema}

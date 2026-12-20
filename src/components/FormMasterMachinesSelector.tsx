@@ -105,6 +105,7 @@ const FormMasterMachinesSelector: React.FC<IProps> = ({
           }}
         />
         <FlatList
+          keyboardShouldPersistTaps="handled"
           data={data?.pages || []}
           keyExtractor={(item, index) => index.toString()}
           contentContainerStyle={{paddingBottom: 100}}

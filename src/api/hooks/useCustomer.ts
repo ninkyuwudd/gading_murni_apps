@@ -263,6 +263,7 @@ export const useBranches = (
 ): UseQueryResult<BranchesResponse, Error> =>
   useQuery({
     queryKey: getQueryKey('branches', params),
-    queryFn: () => getBranches(params),
-    enabled: Boolean(params.city?.length || params.city_id?.length),
+    // With no city the server returns every active branch.
+    queryFn: () => getBranches(params.all ? {} : params),
+    enabled: Boolean(params.all || params.city?.length || params.city_id?.length),
   });

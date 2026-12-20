@@ -14,6 +14,8 @@ import type {BranchSelection} from '../@types/location';
 type IProps = {
   name: string;
   label: string;
+  /** List every branch instead of only those covering the city. */
+  allBranches?: boolean;
   cityId: string;
   cityName?: string;
   editable?: boolean;
@@ -25,12 +27,13 @@ const FormBranchesSelector: React.FC<IProps> = ({
   cityId,
   cityName,
   editable = true,
+  allBranches = false,
 }) => {
-  const {data, isLoading, isError} = useBranches({
-    city_id: cityId,
-    city: cityName,
-    coverage_only: true,
-  });
+  const {data, isLoading, isError} = useBranches(
+    allBranches
+      ? {all: true}
+      : {city_id: cityId, city: cityName, coverage_only: true},
+  );
   const theme = useTheme() as Theme;
   const styles = createStyles(theme);
   const [field, meta, helpers] = useField<BranchSelection>(name);
@@ -84,7 +87,10 @@ const FormBranchesSelector: React.FC<IProps> = ({
           {t('CustomerModule.Location.Form.Fields.NearestBranch')}
         </Text>
         <FlatList
-          data={data?.data_body.branches || []}
+          keyboardShouldPersistTaps="handled"
+          data={[...(data?.data_body.branches || [])].sort((a, b) =>
+            a.name.localeCompare(b.name),
+          )}
           ListEmptyComponent={
             !isLoading ? (
               <Text style={styles.emptyText}>

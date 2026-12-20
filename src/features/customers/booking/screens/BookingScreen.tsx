@@ -73,6 +73,7 @@ const Booking: React.FC = () => {
         onChangeSegment={status => setSearchStatus(status)}
       />
       <FlatList
+        keyboardShouldPersistTaps="handled"
         data={data?.pages || []}
         keyExtractor={(item, index) => index.toString()}
         contentContainerStyle={defaultStyle.flatlistContainer}

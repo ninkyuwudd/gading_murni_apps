@@ -28,6 +28,7 @@ export const useNotifications = (
   useInfiniteQuery({
     ...config,
     queryKey: getQueryKey('notifications', params),
+    refetchInterval: 30000,
     queryFn: ({pageParam}) =>
       getNotifications({page: pageParam as number, ...params}),
     initialPageParam: 1,

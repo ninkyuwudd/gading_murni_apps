@@ -68,42 +68,46 @@ const Login: React.FC = () => {
 
   const onFieldSubmit = async (values: FormValues): Promise<void> => {
     const device_token = (await Firebase.Notification.getToken()) || '';
-      mutate(
-        {username: values.email, password: values.password, device_token},
-        {
-          onSuccess: data => {
-            const loginData = data as unknown as LoginResponse;
-            dispatch(setToken(loginData.data_body.token));
-            dispatch(setUserType(loginData.data_body.user_type));
-            if (loginData.data_body.user_type === UserType.CUSTOMER) {
-              if (!loginData.data_body.otp_verified) {
-                navigation.reset({
-                  index: 0,
-                  routes: [{
+    mutate(
+      {username: values.email, password: values.password, device_token},
+      {
+        onSuccess: data => {
+          const loginData = data as unknown as LoginResponse;
+          dispatch(setToken(loginData.data_body.token));
+          dispatch(setUserType(loginData.data_body.user_type));
+          if (loginData.data_body.user_type === UserType.CUSTOMER) {
+            if (!loginData.data_body.otp_verified) {
+              navigation.reset({
+                index: 0,
+                routes: [
+                  {
                     name: 'VerificationMethod',
                     params: {toResetPassword: true, data: loginData.data_body},
-                  }],
-                });
-              } else {
-                navigationRef.reset({
-                  index: 0,
-                  routes: [{name: 'CustomerHome'}],
-                });
-              }
+                  },
+                ],
+              });
             } else {
-              dispatch(setRoleId(loginData.data_body.user.role!.id));
               navigationRef.reset({
                 index: 0,
-                routes: [{name: 'TechnicianHome'}],
+                routes: [{name: 'CustomerHome'}],
               });
             }
-          },
+          } else {
+            dispatch(setRoleId(loginData.data_body.user.role!.id));
+            navigationRef.reset({
+              index: 0,
+              routes: [{name: 'TechnicianHome'}],
+            });
+          }
         },
-      );
+      },
+    );
   };
 
   return (
     <ScrollView
+      automaticallyAdjustKeyboardInsets
+      keyboardShouldPersistTaps="handled"
       showsVerticalScrollIndicator={false}
       contentContainerStyle={{flexGrow: 1, paddingTop: insets.top}}>
       <View style={styles.container}>

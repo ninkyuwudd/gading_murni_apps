@@ -1,6 +1,4 @@
-import {
-  customerDataDefaultValue,
-} from '../../features/technicians/booking/constants/ValidationSchema';
+import {customerDataDefaultValue} from '../../features/technicians/booking/constants/ValidationSchema';
 import {
   UseMutationResult,
   UseQueryResult,
@@ -29,6 +27,7 @@ import {
   assignTechnicianAdminServices,
   getAdminServices,
   getDetailAdminServices,
+  getNoteSuggestions,
   technicianOnLocationAdminServices,
   updateDetailAdminServices,
 } from '../services/technicians/AdminServices';
@@ -83,8 +82,9 @@ export const useAdminServicesDetail = (
   id: string,
 ): UseQueryResult<AdminServicesDetailResponse, Error> =>
   useQuery({
-    queryKey: getQueryKey('admin-services-detail'),
+    queryKey: [...getQueryKey('admin-services-detail'), id],
     queryFn: () => getDetailAdminServices(id),
+    refetchInterval: 30000,
   });
 
 export const useAdminServicesDefaultValuesCustomerData = (
@@ -116,9 +116,10 @@ export const useAdminServicesDefaultValuesCustomerData = (
         companyName: response.data_body.service.customer.company_name,
         email: response.data_body.service.customer.email,
         phoneNumber: response.data_body.service.customer.mobile_number,
-        nearestBranch: response.data_body.service.customer.branches.length === 1
-          ? response.data_body.service.customer.branches[0]
-          : customerDataDefaultValue.nearestBranch,
+        nearestBranch:
+          response.data_body.service.customer.branches.length === 1
+            ? response.data_body.service.customer.branches[0]
+            : customerDataDefaultValue.nearestBranch,
         province: province.data_body.province,
         regency: regency.data_body.regency,
         district: district.data_body.district,
@@ -140,7 +141,13 @@ export const useAdminServicesDefaultValuesCustomerData = (
 export const useAcceptAdminServicesDetail = (): UseMutationResult<
   AdminServicesDetailResponse,
   Error,
-  {id: string; data: UpdateBookingRequestPayload; branchId: string; updateOnly?: boolean}
+  {
+    id: string;
+    data: UpdateBookingRequestPayload;
+    branchId: string;
+    updateOnly?: boolean;
+    note?: string;
+  }
 > =>
   useMutation({
     mutationFn: async (payload: {
@@ -148,11 +155,21 @@ export const useAcceptAdminServicesDetail = (): UseMutationResult<
       data: UpdateBookingRequestPayload;
       branchId: string;
       updateOnly?: boolean;
+      note?: string;
     }) => {
       const {id, data, updateOnly = false} = payload;
-      const response = await updateDetailAdminServices(id, data);
+      // When accepting, the data save stays silent and the acceptance sends
+      // one notification (accepted + schedule) instead of two.
+      const response = await updateDetailAdminServices(
+        id,
+        updateOnly ? data : {...data, accepting: true},
+      );
       if (!updateOnly) {
-        await acceptDetailAdminServices(payload.id, payload.branchId);
+        await acceptDetailAdminServices(
+          payload.id,
+          payload.branchId,
+          payload.note,
+        );
       }
 
       return response;
@@ -245,4 +262,11 @@ export const useAdminUpdatePassword = (): UseMutationResult<
   useMutation({
     mutationKey: getQueryKey('update-password-admin'),
     mutationFn: (payload: PasswordAdminPayload) => updatePasswordAdmin(payload),
+  });
+
+export const useNoteSuggestions = () =>
+  useQuery({
+    queryKey: ['note-suggestions'],
+    queryFn: () => getNoteSuggestions(),
+    staleTime: 60 * 1000,
   });

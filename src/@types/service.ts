@@ -159,6 +159,10 @@ export type User = {
 export type Service = {
   id: string;
   booking_code: string;
+  /** Note written by the admin when the booking was accepted. */
+  admin_note?: string | null;
+  admin_note_by_name?: string | null;
+  admin_note_at?: string | null;
   status: number;
   approved_by: string;
   assigned_by: string;
@@ -243,6 +247,12 @@ export type AdminServicesResponse = ApiResponse<{
   services_paginated: PaginatedServices;
 }>;
 
+export type NoteSuggestion = {id: number; label: string; sort_order: number};
+
+export type NoteSuggestionsResponse = ApiResponse<{
+  suggestions: NoteSuggestion[];
+}>;
+
 export type AdminServicesDetailResponse = ApiResponse<{
   service: Service;
 }>;
@@ -323,6 +333,8 @@ export type UpdateBookingRequestPayload = {
   schedule_datetime: string;
   customer: CustomerInfo;
   machine: MachineInfo;
+  /** Saved as part of accepting: the server sends one combined notification. */
+  accepting?: boolean;
 };
 
 export type TechnicianFormValues = {

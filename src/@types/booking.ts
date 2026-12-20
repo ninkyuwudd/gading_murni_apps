@@ -336,6 +336,10 @@ export type TechnicianAssigned = {
 export type ServiceBooking = {
   id: string;
   booking_code: string;
+  /** Note written by the admin when the booking was accepted. */
+  admin_note?: string | null;
+  admin_note_by_name?: string | null;
+  admin_note_at?: string | null;
   status: number;
   approved_by: string | null;
   assigned_by: string | null;

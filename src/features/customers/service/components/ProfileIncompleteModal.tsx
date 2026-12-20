@@ -49,7 +49,7 @@ const ProfileIncompleteModal: React.FC<IProfileIncompleteModalProps> = ({
       <Text style={styles.title}>Lengkapi Profil Anda</Text>
       <Text style={styles.desc}>
         {missingStep === 'address'
-          ? 'Alamat Anda belum diisi. Lengkapi alamat terlebih dahulu agar teknisi dapat datang ke lokasi Anda.'
+          ? 'Alamat atau cabang Anda belum diisi. Lengkapi alamat dan pilih cabang terlebih dahulu agar pesanan bisa diproses.'
           : 'Profil Anda belum lengkap. Lengkapi nama, nomor HP, dan alamat terlebih dahulu sebelum membuat pesanan.'}
       </Text>
       <Button title="Ke Profil" onPress={goToProfile} style={{marginTop: 40}} />

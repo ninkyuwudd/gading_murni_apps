@@ -2,8 +2,6 @@
 import React, {useEffect, useState} from 'react';
 import {
   Alert,
-  KeyboardAvoidingView,
-  Platform,
   ScrollView,
   StyleSheet,
   Text,
@@ -13,7 +11,7 @@ import {
 import {useNavigation, useRoute} from '@react-navigation/native';
 import {useDispatch} from 'react-redux';
 import {FONTS_FAMILIES} from '../../../constants/theme';
-import {Button} from '../../../components';
+import {Button, KeyboardAvoider} from '../../../components';
 import Firebase from '../../../firebase';
 import {navigationRef} from '../../../navigations/navigationService';
 import {setToken, setUserType, setVerifiedUser} from '../../../store/userSlice';
@@ -60,7 +58,10 @@ const ActivationScreen: React.FC = () => {
       setCode(clean);
       setStep('form');
     } catch (error) {
-      Alert.alert('Aktivasi Akun', errorMessage(error, 'Kode aktivasi tidak ditemukan.'));
+      Alert.alert(
+        'Aktivasi Akun',
+        errorMessage(error, 'Kode aktivasi tidak ditemukan.'),
+      );
     } finally {
       setBusy(false);
     }
@@ -76,7 +77,10 @@ const ActivationScreen: React.FC = () => {
 
   const sendOtp = async () => {
     if (!PHONE.test(phone.replace(/[\s-]/g, ''))) {
-      Alert.alert('Nomor WhatsApp', 'Masukkan nomor WhatsApp yang benar, contoh 081234567890.');
+      Alert.alert(
+        'Nomor WhatsApp',
+        'Masukkan nomor WhatsApp yang benar, contoh 081234567890.',
+      );
       return;
     }
     if (email && !EMAIL.test(email.trim())) {
@@ -100,7 +104,10 @@ const ActivationScreen: React.FC = () => {
       });
       setStep('otp');
     } catch (error) {
-      Alert.alert('Aktivasi Akun', errorMessage(error, 'Kode OTP gagal dikirim.'));
+      Alert.alert(
+        'Aktivasi Akun',
+        errorMessage(error, 'Kode OTP gagal dikirim.'),
+      );
     } finally {
       setBusy(false);
     }
@@ -119,25 +126,32 @@ const ActivationScreen: React.FC = () => {
       dispatch(setVerifiedUser(true));
       navigationRef.reset({index: 0, routes: [{name: 'CustomerHome'}]});
     } catch (error) {
-      Alert.alert('Kode OTP', errorMessage(error, 'Kode OTP salah atau sudah kedaluwarsa.'));
+      Alert.alert(
+        'Kode OTP',
+        errorMessage(error, 'Kode OTP salah atau sudah kedaluwarsa.'),
+      );
     } finally {
       setBusy(false);
     }
   };
 
   return (
-    <KeyboardAvoidingView style={{flex: 1}} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-      <ScrollView contentContainerStyle={styles.screen} keyboardShouldPersistTaps="handled">
+    <KeyboardAvoider>
+      <ScrollView
+        contentContainerStyle={styles.screen}
+        keyboardShouldPersistTaps="handled">
         {step === 'code' && (
           <>
             <Text style={styles.title}>Aktivasi Akun</Text>
             <Text style={styles.text}>
-              Akun Anda sudah didaftarkan oleh admin Gading Murni. Scan QR Aktivasi yang dibawa
-              teknisi, atau ketik kode aktivasinya.
+              Akun Anda sudah didaftarkan oleh admin Gading Murni. Scan QR
+              Aktivasi yang dibawa teknisi, atau ketik kode aktivasinya.
             </Text>
             <Button
               title="Scan QR Aktivasi"
-              onPress={() => navigation.navigate('QrScanner', {mode: 'activation'})}
+              onPress={() =>
+                navigation.navigate('QrScanner', {mode: 'activation'})
+              }
             />
             <Text style={styles.label}>Kode aktivasi</Text>
             <TextInput
@@ -148,7 +162,13 @@ const ActivationScreen: React.FC = () => {
               placeholderTextColor="#8A99A8"
               style={styles.input}
             />
-            <Button title="Lanjut" outline loading={busy} disabled={busy} onPress={() => lookUp(code)} />
+            <Button
+              title="Lanjut"
+              outline
+              loading={busy}
+              disabled={busy}
+              onPress={() => lookUp(code)}
+            />
           </>
         )}
 
@@ -157,11 +177,19 @@ const ActivationScreen: React.FC = () => {
             <Text style={styles.title}>Lengkapi Akun</Text>
             <View style={styles.card}>
               <Text style={styles.name}>{info.name}</Text>
-              {info.company_name ? <Text style={styles.muted}>{info.company_name}</Text> : null}
-              {info.address ? <Text style={styles.muted}>{info.address}</Text> : null}
-              <Text style={[styles.muted, {marginTop: 8}]}>Mesin terdaftar:</Text>
+              {info.company_name ? (
+                <Text style={styles.muted}>{info.company_name}</Text>
+              ) : null}
+              {info.address ? (
+                <Text style={styles.muted}>{info.address}</Text>
+              ) : null}
+              <Text style={[styles.muted, {marginTop: 8}]}>
+                Mesin terdaftar:
+              </Text>
               {info.machines.map(m => (
-                <Text key={`${m.code}-${m.serial_number}`} style={styles.machine}>
+                <Text
+                  key={`${m.code}-${m.serial_number}`}
+                  style={styles.machine}>
                   • {m.name} · SN {m.serial_number}
                 </Text>
               ))}
@@ -202,15 +230,24 @@ const ActivationScreen: React.FC = () => {
               placeholderTextColor="#8A99A8"
               style={styles.input}
             />
-            <Text style={styles.muted}>Kode OTP akan dikirim ke nomor WhatsApp di atas.</Text>
-            <Button title="Kirim Kode OTP" loading={busy} disabled={busy} onPress={sendOtp} />
+            <Text style={styles.muted}>
+              Kode OTP akan dikirim ke nomor WhatsApp di atas.
+            </Text>
+            <Button
+              title="Kirim Kode OTP"
+              loading={busy}
+              disabled={busy}
+              onPress={sendOtp}
+            />
           </>
         )}
 
         {step === 'otp' && (
           <>
             <Text style={styles.title}>Masukkan Kode OTP</Text>
-            <Text style={styles.text}>Kode 4 angka sudah dikirim ke WhatsApp {phone}.</Text>
+            <Text style={styles.text}>
+              Kode 4 angka sudah dikirim ke WhatsApp {phone}.
+            </Text>
             <TextInput
               value={otp}
               onChangeText={setOtp}
@@ -220,20 +257,40 @@ const ActivationScreen: React.FC = () => {
               placeholderTextColor="#8A99A8"
               style={[styles.input, styles.otp]}
             />
-            <Button title="Aktifkan Akun" loading={busy} disabled={busy} onPress={verify} />
-            <Button title="Kirim Ulang Kode" outline disabled={busy} onPress={sendOtp} />
+            <Button
+              title="Aktifkan Akun"
+              loading={busy}
+              disabled={busy}
+              onPress={verify}
+            />
+            <Button
+              title="Kirim Ulang Kode"
+              outline
+              disabled={busy}
+              onPress={sendOtp}
+            />
           </>
         )}
       </ScrollView>
-    </KeyboardAvoidingView>
+    </KeyboardAvoider>
   );
 };
 
 const styles = StyleSheet.create({
   screen: {padding: 20, gap: 12, flexGrow: 1, backgroundColor: '#FFFFFF'},
   title: {fontFamily: FONTS_FAMILIES.bold, fontSize: 22, color: HEAD},
-  text: {fontFamily: FONTS_FAMILIES.regular, fontSize: 15, color: '#31393F', lineHeight: 22},
-  label: {fontFamily: FONTS_FAMILIES.semiBold, fontSize: 14, color: HEAD, marginTop: 4},
+  text: {
+    fontFamily: FONTS_FAMILIES.regular,
+    fontSize: 15,
+    color: '#31393F',
+    lineHeight: 22,
+  },
+  label: {
+    fontFamily: FONTS_FAMILIES.semiBold,
+    fontSize: 14,
+    color: HEAD,
+    marginTop: 4,
+  },
   input: {
     borderWidth: 1,
     borderColor: BORDER,
@@ -245,7 +302,14 @@ const styles = StyleSheet.create({
     color: HEAD,
   },
   otp: {textAlign: 'center', fontSize: 26, letterSpacing: 12},
-  card: {borderWidth: 1, borderColor: BORDER, borderRadius: 14, padding: 14, gap: 2, backgroundColor: '#F5F8FB'},
+  card: {
+    borderWidth: 1,
+    borderColor: BORDER,
+    borderRadius: 14,
+    padding: 14,
+    gap: 2,
+    backgroundColor: '#F5F8FB',
+  },
   name: {fontFamily: FONTS_FAMILIES.bold, fontSize: 17, color: HEAD},
   muted: {fontFamily: FONTS_FAMILIES.regular, fontSize: 13, color: MUTED},
   machine: {fontFamily: FONTS_FAMILIES.medium, fontSize: 14, color: HEAD},

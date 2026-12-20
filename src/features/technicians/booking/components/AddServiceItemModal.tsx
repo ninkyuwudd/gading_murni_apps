@@ -121,6 +121,8 @@ const AddServiceItemModal: React.FC<IAddServiceItemModalProps> = ({
       }}>
       <View style={styles.devider} />
       <ScrollView
+        automaticallyAdjustKeyboardInsets
+        keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{
           flexGrow: 1,

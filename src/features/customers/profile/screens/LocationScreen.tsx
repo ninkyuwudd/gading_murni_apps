@@ -186,6 +186,8 @@ const Location: React.FC = () => {
             </TouchableOpacity>
             <View style={{flex: 1, marginTop: -20}}>
               <ScrollView
+                automaticallyAdjustKeyboardInsets
+                keyboardShouldPersistTaps="handled"
                 showsVerticalScrollIndicator={false}
                 contentContainerStyle={styles.formContainer}>
                 <View style={styles.formRowContainer}>
@@ -217,11 +219,6 @@ const Location: React.FC = () => {
                           locationInitialForm.postalCode,
                           false,
                         );
-                        setFieldValue(
-                          'nearestBranch',
-                          locationInitialForm.nearestBranch,
-                          false,
-                        );
                       }}
                     />
                   </View>
@@ -247,11 +244,6 @@ const Location: React.FC = () => {
                         setFieldValue(
                           'postalCode',
                           locationInitialForm.postalCode,
-                          false,
-                        );
-                        setFieldValue(
-                          'nearestBranch',
-                          locationInitialForm.nearestBranch,
                           false,
                         );
                       }}
@@ -304,7 +296,9 @@ const Location: React.FC = () => {
                   placeholder={t(
                     'CustomerModule.Location.Form.Fields.PostalCodePlaceHolder',
                   )}
-                  editable={Boolean(values.village.code) && !values.village.postalCode}
+                  editable={
+                    Boolean(values.village.code) && !values.village.postalCode
+                  }
                 />
                 <FormInput
                   name="fullAddress"
@@ -319,10 +313,10 @@ const Location: React.FC = () => {
                 <View style={styles.divider} />
                 <FormBranchesSelector
                   name="nearestBranch"
-                  label={`${t(
+                  label={`*${t(
                     'CustomerModule.Location.Form.Fields.NearestBranch',
-                  )} (opsional)`}
-                  editable={Boolean(values.regency.code.length)}
+                  )}`}
+                  allBranches
                   cityId={values.regency.code}
                   cityName={values.regency.regency}
                 />

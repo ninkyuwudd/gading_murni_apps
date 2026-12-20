@@ -124,6 +124,8 @@ export type BranchesParams = {
   city_id?: string;
   city?: string;
   coverage_only?: boolean;
+  /** Every active branch, whatever the city. */
+  all?: boolean;
 };
 
 export interface Branch {
