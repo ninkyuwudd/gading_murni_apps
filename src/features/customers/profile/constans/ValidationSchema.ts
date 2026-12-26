@@ -22,7 +22,7 @@ export const editProfileValidationSchema = () =>
     phoneNumber: yup
       .string()
       .matches(
-        /^(\+62|62|0)8[1-9][0-9]{5,12}$/,
+        /^(\+62|62|0)8[1-9][0-9]{5,11}$/,
         i18n.t('registerFormValidation.phoneNumber'),
       )
       .required(

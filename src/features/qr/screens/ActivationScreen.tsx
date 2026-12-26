@@ -26,7 +26,7 @@ import {
 const HEAD = '#081A4A';
 const MUTED = '#5B6B7C';
 const BORDER = '#E6EBF1';
-const PHONE = /^(\+62|62|0)8[1-9][0-9]{5,12}$/;
+const PHONE = /^(\+62|62|0)8[1-9][0-9]{5,11}$/;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /**

@@ -13,7 +13,7 @@ export const loginValidationSchema = () =>
         value =>
           !value ||
           /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim()) ||
-          /^(\+62|62|0)8[0-9]{6,13}$/.test(value.replace(/[\s-]/g, '')),
+          /^(\+62|62|0)8[1-9][0-9]{5,11}$/.test(value.replace(/[\s-]/g, '')),
       )
       .required(
         i18n.t('loginFormValidation.required', {
@@ -42,7 +42,7 @@ export const forgetValidationSchema = (otpType: string) =>
         : yup
             .string()
             .matches(
-              /^(\+62|62|0)8[1-9][0-9]{6,9}$/,
+              /^(\+62|62|0)8[1-9][0-9]{5,11}$/,
               i18n.t('forgetFormValidation.phoneNumber'),
             )
             .required(
@@ -71,7 +71,7 @@ export const registerValidationSchema = () =>
     phoneNumber: yup
       .string()
       .matches(
-        /^(\+62|62|0)8[1-9][0-9]{6,9}$/,
+        /^(\+62|62|0)8[1-9][0-9]{5,11}$/,
         i18n.t('registerFormValidation.phoneNumber'),
       )
       .required(
@@ -128,7 +128,7 @@ export const changePasswordValidationSchema = (otpType: string) =>
         : yup
             .string()
             .matches(
-              /^(\+62|62|0)8[1-9][0-9]{6,9}$/,
+              /^(\+62|62|0)8[1-9][0-9]{5,11}$/,
               i18n.t('AuthModule.ResetPassword.Form.Validation.Email'),
             )
             .required(
